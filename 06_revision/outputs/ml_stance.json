@@ -2,253 +2,253 @@
   "raw": {
     "R->R": {
       "tag": "Reddit -> Reddit",
-      "n_train": 39999,
-      "n_test": 20000,
-      "accuracy": 0.6538,
-      "macro_f1": 0.6401
+      "n_train": 40000,
+      "n_test": 19999,
+      "accuracy": 0.6448,
+      "macro_f1": 0.6283
     },
     "Y->Y": {
       "tag": "YouTube -> YouTube",
       "n_train": 40000,
       "n_test": 20000,
       "accuracy": 0.6137,
-      "macro_f1": 0.4701
+      "macro_f1": 0.4694
     },
     "R->Y": {
       "tag": "Reddit -> YouTube",
-      "n_train": 39999,
+      "n_train": 40000,
       "n_test": 19999,
-      "accuracy": 0.4606,
-      "macro_f1": 0.4033
+      "accuracy": 0.4709,
+      "macro_f1": 0.4106
     },
     "Y->R": {
       "tag": "YouTube -> Reddit",
       "n_train": 40000,
-      "n_test": 20000,
-      "accuracy": 0.533,
-      "macro_f1": 0.4266
+      "n_test": 19999,
+      "accuracy": 0.5427,
+      "macro_f1": 0.4344
     }
   },
   "length_matched_sizes": {
-    "reddit": 378267,
-    "youtube": 378267,
-    "reddit_mean_words": 18.51,
-    "youtube_mean_words": 18.45
+    "reddit": 368748,
+    "youtube": 368748,
+    "reddit_mean_words": 19.25,
+    "youtube_mean_words": 18.85
   },
   "length_matched": {
     "R->R": {
       "tag": "matched Reddit -> Reddit",
       "n_train": 40000,
       "n_test": 20001,
-      "accuracy": 0.629,
-      "macro_f1": 0.6169
+      "accuracy": 0.6289,
+      "macro_f1": 0.6189
     },
     "Y->Y": {
       "tag": "matched YouTube -> YouTube",
       "n_train": 40000,
       "n_test": 20000,
-      "accuracy": 0.6188,
-      "macro_f1": 0.4753
+      "accuracy": 0.6225,
+      "macro_f1": 0.4769
     },
     "R->Y": {
       "tag": "matched Reddit -> YouTube",
       "n_train": 40000,
-      "n_test": 19999,
-      "accuracy": 0.4826,
-      "macro_f1": 0.4203
+      "n_test": 20000,
+      "accuracy": 0.4817,
+      "macro_f1": 0.4194
     },
     "Y->R": {
       "tag": "matched YouTube -> Reddit",
       "n_train": 40000,
-      "n_test": 20000,
-      "accuracy": 0.488,
-      "macro_f1": 0.4139
+      "n_test": 20001,
+      "accuracy": 0.4976,
+      "macro_f1": 0.4253
     }
   },
   "transfer_gap": {
-    "raw": 0.1402,
-    "length_matched": 0.129
+    "raw": 0.1263,
+    "length_matched": 0.1255
   },
   "cv_macro_f1": {
     "reddit": {
-      "mean": 0.6238,
-      "ci95": 0.0041
+      "mean": 0.6088,
+      "ci95": 0.0019
     },
     "youtube": {
-      "mean": 0.4612,
-      "ci95": 0.0031
+      "mean": 0.4614,
+      "ci95": 0.0026
     }
   },
   "permutation_importance": {
     "reddit": {
-      "baseline_macro_f1": 0.6332,
-      "n_candidates": 74,
-      "top_features": [
-        [
-          "hamas",
-          0.02949
-        ],
-        [
-          "israel",
-          0.01463
-        ],
-        [
-          "jews",
-          0.01159
-        ],
-        [
-          "palestinians",
-          0.00808
-        ],
-        [
-          "zionists",
-          0.00669
-        ],
-        [
-          "zionist",
-          0.00591
-        ],
-        [
-          "palestine",
-          0.00374
-        ],
-        [
-          "terrorists",
-          0.00353
-        ],
-        [
-          "terrorist",
-          0.00332
-        ],
-        [
-          "genocide",
-          0.00302
-        ],
-        [
-          "jew",
-          0.00288
-        ],
-        [
-          "idf",
-          0.00287
-        ],
-        [
-          "rockets",
-          0.00211
-        ],
-        [
-          "sides",
-          0.00201
-        ],
-        [
-          "children",
-          0.00172
-        ],
-        [
-          "occupation",
-          0.00162
-        ],
-        [
-          "antisemites",
-          0.00151
-        ],
-        [
-          "terror",
-          0.00149
-        ],
-        [
-          "antisemitism",
-          0.00146
-        ],
-        [
-          "bombing",
-          0.00133
-        ]
-      ]
-    },
-    "youtube": {
-      "baseline_macro_f1": 0.4651,
+      "baseline_macro_f1": 0.6345,
       "n_candidates": 75,
       "top_features": [
         [
           "hamas",
-          0.01353
+          0.03529
         ],
         [
           "israel",
-          0.01085
+          0.02129
         ],
         [
-          "sides",
-          0.0041
+          "jews",
+          0.01547
         ],
         [
           "palestinians",
-          0.00234
+          0.00894
         ],
         [
-          "free",
-          0.00207
+          "zionists",
+          0.00622
+        ],
+        [
+          "genocide",
+          0.0055
+        ],
+        [
+          "palestine",
+          0.00542
+        ],
+        [
+          "idf",
+          0.00506
+        ],
+        [
+          "zionist",
+          0.00428
+        ],
+        [
+          "antisemitism",
+          0.00371
         ],
         [
           "terrorists",
-          0.00116
+          0.00247
+        ],
+        [
+          "occupation",
+          0.00235
+        ],
+        [
+          "rockets",
+          0.00216
+        ],
+        [
+          "antisemitic",
+          0.00202
+        ],
+        [
+          "iof",
+          0.00179
+        ],
+        [
+          "netanyahu",
+          0.00151
+        ],
+        [
+          "sides",
+          0.00149
+        ],
+        [
+          "terrorist",
+          0.0014
+        ],
+        [
+          "nakba",
+          0.00128
+        ],
+        [
+          "question",
+          0.0012
+        ]
+      ]
+    },
+    "youtube": {
+      "baseline_macro_f1": 0.465,
+      "n_candidates": 75,
+      "top_features": [
+        [
+          "hamas",
+          0.01453
+        ],
+        [
+          "israel",
+          0.01295
+        ],
+        [
+          "palestine",
+          0.00373
+        ],
+        [
+          "sides",
+          0.0035
+        ],
+        [
+          "palestinians",
+          0.00188
+        ],
+        [
+          "explanation",
+          0.00137
         ],
         [
           "alex",
           0.00114
         ],
         [
-          "podcast",
-          0.00111
-        ],
-        [
-          "palestina",
-          0.00107
-        ],
-        [
           "issue",
-          0.00105
+          0.00109
         ],
         [
-          "jerusalem",
-          0.00098
-        ],
-        [
-          "palestine",
-          0.00092
-        ],
-        [
-          "mosab",
-          0.00088
-        ],
-        [
-          "hammas",
-          0.00087
-        ],
-        [
-          "islamic",
-          0.00084
-        ],
-        [
-          "conflict",
-          0.00078
-        ],
-        [
-          "children",
-          0.00075
+          "terrorists",
+          0.00101
         ],
         [
           "genocide",
-          0.00069
+          0.001
         ],
         [
-          "shalom",
-          0.00062
+          "podcast",
+          0.00081
+        ],
+        [
+          "unrwa",
+          0.0008
+        ],
+        [
+          "palastine",
+          0.00076
+        ],
+        [
+          "conflict",
+          0.00075
         ],
         [
           "palestine hamas",
-          0.00059
+          0.00073
+        ],
+        [
+          "nazis",
+          0.0007
+        ],
+        [
+          "islamic",
+          0.00056
+        ],
+        [
+          "jerusalem",
+          0.00054
+        ],
+        [
+          "shalom",
+          0.00053
+        ],
+        [
+          "children",
+          0.00049
         ]
       ]
     }

@@ -92,9 +92,9 @@ in scope; see [Which pipeline produces the paper's numbers](#which-pipeline-prod
   who watches which video, not in whom people reply to. On both platforms
   cross-stance replies are more negative but not more toxic than that negativity
   accounts for.
-- **Stance classifiers transfer poorly across platforms** (macro-F1 0.640 within
-  Reddit, 0.470 within YouTube, lower across), and this survives length matching,
-  so it reflects vocabulary rather than comment length.
+- **Stance classifiers transfer poorly across platforms** (macro-F1 0.628 within
+  Reddit, 0.469 within YouTube, lower across), and length matching leaves the gap
+  unchanged, so it reflects vocabulary rather than comment length.
 
 ### Label quality
 

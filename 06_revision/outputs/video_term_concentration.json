@@ -1,0 +1,116 @@
+{
+  "n_comments": 378267,
+  "n_videos": 1753,
+  "terms": {
+    "hamas": {
+      "n_comments": 32019,
+      "n_videos": 1285,
+      "top3_video_share_pct": 10.1
+    },
+    "israel": {
+      "n_comments": 59620,
+      "n_videos": 1421,
+      "top3_video_share_pct": 6.5
+    },
+    "palestine": {
+      "n_comments": 29051,
+      "n_videos": 1212,
+      "top3_video_share_pct": 4.6
+    },
+    "sides": {
+      "n_comments": 2232,
+      "n_videos": 484,
+      "top3_video_share_pct": 7.9
+    },
+    "palestinians": {
+      "n_comments": 15322,
+      "n_videos": 1034,
+      "top3_video_share_pct": 9.3
+    },
+    "explanation": {
+      "n_comments": 339,
+      "n_videos": 144,
+      "top3_video_share_pct": 17.7
+    },
+    "alex": {
+      "n_comments": 56,
+      "n_videos": 26,
+      "top3_video_share_pct": 53.6
+    },
+    "issue": {
+      "n_comments": 1225,
+      "n_videos": 423,
+      "top3_video_share_pct": 6.4
+    },
+    "terrorists": {
+      "n_comments": 3175,
+      "n_videos": 681,
+      "top3_video_share_pct": 7.5
+    },
+    "genocide": {
+      "n_comments": 5554,
+      "n_videos": 797,
+      "top3_video_share_pct": 8.6
+    },
+    "podcast": {
+      "n_comments": 173,
+      "n_videos": 54,
+      "top3_video_share_pct": 44.5
+    },
+    "unrwa": {
+      "n_comments": 355,
+      "n_videos": 126,
+      "top3_video_share_pct": 42.0
+    },
+    "palastine": {
+      "n_comments": 1018,
+      "n_videos": 383,
+      "top3_video_share_pct": 7.2
+    },
+    "conflict": {
+      "n_comments": 2571,
+      "n_videos": 558,
+      "top3_video_share_pct": 7.5
+    },
+    "palestine hamas": {
+      "n_comments": 7,
+      "n_videos": 7,
+      "top3_video_share_pct": 42.9
+    },
+    "nazis": {
+      "n_comments": 587,
+      "n_videos": 223,
+      "top3_video_share_pct": 13.1
+    },
+    "islamic": {
+      "n_comments": 1330,
+      "n_videos": 482,
+      "top3_video_share_pct": 6.8
+    },
+    "jerusalem": {
+      "n_comments": 1617,
+      "n_videos": 420,
+      "top3_video_share_pct": 12.2
+    },
+    "shalom": {
+      "n_comments": 953,
+      "n_videos": 218,
+      "top3_video_share_pct": 12.4
+    },
+    "children": {
+      "n_comments": 7856,
+      "n_videos": 847,
+      "top3_video_share_pct": 8.2
+    },
+    "free": {
+      "n_comments": 17751,
+      "n_videos": 1098,
+      "top3_video_share_pct": 3.6
+    },
+    "allah": {
+      "n_comments": 11276,
+      "n_videos": 783,
+      "top3_video_share_pct": 9.0
+    }
+  }
+}

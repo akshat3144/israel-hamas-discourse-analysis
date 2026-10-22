@@ -34,8 +34,9 @@ SEED = 42
 res = {}
 
 print("Loading ...")
-r = pd.read_parquet(OUT / "reddit_window.parquet")[["Label", "text_std", "word_count"]]
-y = pd.read_parquet(OUT / "youtube_window.parquet")[["Label", "text_std", "word_count"]]
+# the cleaned corpus the paper analyses (automated accounts removed)
+r = pd.read_parquet(OUT / "reddit_window_clean.parquet")[["Label", "text_std", "word_count"]]
+y = pd.read_parquet(OUT / "youtube_window_clean.parquet")[["Label", "text_std", "word_count"]]
 r = r[r["text_std"].str.strip() != ""]
 y = y[y["text_std"].str.strip() != ""]
 print(f"  Reddit {len(r):,} | YouTube {len(y):,}")
@@ -49,7 +50,8 @@ def cap(df, n, seed=SEED):
 def ensemble():
     return VotingClassifier([
         ("lr", LogisticRegression(max_iter=1000, class_weight="balanced")),
-        ("svm", CalibratedClassifierCV(LinearSVC(class_weight="balanced", max_iter=3000), cv=3)),
+        ("svm", CalibratedClassifierCV(LinearSVC(class_weight="balanced", max_iter=3000,
+                                                  random_state=SEED), cv=3)),
         ("rf", RandomForestClassifier(n_estimators=100, class_weight="balanced",
                                       n_jobs=-1, random_state=SEED)),
     ], voting="soft")

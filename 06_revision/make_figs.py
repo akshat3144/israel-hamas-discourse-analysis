@@ -27,6 +27,7 @@ NAMES = {"P": "Pro-Palestine", "I": "Pro-Israel", "N": "Neutral"}
 SHORT = {"P": "Pro-Pal", "I": "Pro-Isr", "N": "Neutral"}
 COLORS = {"P": "#2ecc71", "I": "#3498db", "N": "#95a5a6"}
 PLAT = {"reddit": "#3498db", "youtube": "#e74c3c"}
+PNAME = {"reddit": "Reddit", "youtube": "YouTube"}
 
 plt.rcParams.update({
     "font.size": 8, "axes.titlesize": 9, "axes.labelsize": 8,
@@ -58,7 +59,7 @@ for i, (plat, off) in enumerate([("reddit", -w / 2), ("youtube", w / 2)]):
     pct = [d[s]["pct"] for s in STANCES]
     err = [[d[s]["pct"] - d[s]["lo"] for s in STANCES],
            [d[s]["hi"] - d[s]["pct"] for s in STANCES]]
-    ax.bar(x + off, pct, w, yerr=err, capsize=2.5, label=plat.capitalize(),
+    ax.bar(x + off, pct, w, yerr=err, capsize=2.5, label=PNAME[plat],
            color=PLAT[plat], edgecolor="black", linewidth=0.4)
 ax.set_xticks(x); ax.set_xticklabels([SHORT[s] for s in STANCES])
 ax.set_ylabel("% of comments"); ax.set_title("Stance distribution (95% bootstrap CI)")
@@ -107,7 +108,7 @@ mix = pd.DataFrame(net["mixing_row_pct"]).reindex(index=STANCES, columns=STANCES
 im = axes[0].imshow(mix.to_numpy(dtype=float), cmap="RdYlBu_r", vmin=0, vmax=70)
 axes[0].set_xticks(range(3)); axes[0].set_xticklabels([SHORT[s] for s in STANCES])
 axes[0].set_yticks(range(3)); axes[0].set_yticklabels([SHORT[s] for s in STANCES])
-axes[0].set_xlabel("replied TO"); axes[0].set_ylabel("replier")
+axes[0].set_xlabel("replied to"); axes[0].set_ylabel("replier")
 axes[0].set_title("Reply mixing matrix (row %)")
 axes[0].grid(False)
 for i in range(3):
@@ -133,14 +134,14 @@ fig, ax = plt.subplots(figsize=(COL, 2.3))
 th = core["polarization"]["thread"]["by_stance"]
 rp = core["polarization"]["reply_network"]["by_stance"]
 xx = np.arange(3)
-ax.bar(xx - 0.19, [th[s] for s in STANCES], 0.38, label="thread co-membership",
+ax.bar(xx - 0.19, [th[s] for s in STANCES], 0.38, label="thread homophily",
        color="#9b59b6", edgecolor="black", linewidth=0.4)
-ax.bar(xx + 0.19, [rp[s] for s in STANCES], 0.38, label="reply network",
+ax.bar(xx + 0.19, [rp[s] for s in STANCES], 0.38, label="reply homophily",
        color="#e67e22", edgecolor="black", linewidth=0.4)
 ax.set_xticks(xx); ax.set_xticklabels([SHORT[s] for s in STANCES])
 ax.set_ylabel("homophily index")
 ax.set_ylim(0, max(max(th.values()), max(rp.values())) * 1.45)
-ax.set_title("Co-presence vs interaction give\ndifferent answers")
+ax.set_title("Thread membership and replies give\ndifferent answers")
 ax.legend(frameon=False, loc="upper right")
 save(fig, "f05_homophily_compare.png")
 
@@ -252,7 +253,7 @@ for ax, plat, color in [(axes[0], "reddit", PLAT["reddit"]),
     tw = sorted(freq.items(), key=lambda kv: kv[1])
     ax.barh([w for w, _ in tw], [c for _, c in tw], color=color,
             edgecolor="black", linewidth=0.4, alpha=0.9)
-    ax.set_title(f"{plat.capitalize()}: most frequent terms", fontsize=9, fontweight="bold")
+    ax.set_title(f"{PNAME[plat]}: most frequent terms", fontsize=9, fontweight="bold")
     ax.set_xlabel("frequency")
     ax.grid(axis="y", alpha=0)
 fig.suptitle("Distinct vocabularies after removing shared conflict terms", y=1.02)
@@ -270,9 +271,10 @@ for row, (plat, label) in enumerate([("reddit", "Reddit"), ("youtube", "YouTube"
             wc = WordCloud(width=700, height=440, background_color="white",
                            stopwords=_SW_WC, colormap="viridis" if row == 0 else "plasma",
                            max_words=55, relative_scaling=0.5, min_font_size=8,
-                           min_word_length=3, collocations=False).generate(text)
+                           min_word_length=3, collocations=False,
+                           random_state=42).generate(text)
             ax.imshow(wc, interpolation="bilinear")
-        ax.set_title(f"{label} - {NAMES[s]}", fontsize=8.5, fontweight="bold")
+        ax.set_title(f"{label}: {NAMES[s]}", fontsize=8.5, fontweight="bold")
         ax.axis("off")
         ax.grid(False)
 plt.tight_layout()
@@ -288,7 +290,7 @@ for plat, f, lbl in [("reddit", "reddit_window_clean.parquet", "Reddit (comment 
     ax.plot([str(i) for i in v.index], v.values, marker="o", ms=3.5,
             color=PLAT[plat], label=lbl, lw=1.6)
 ax.set_ylabel("comments / month")
-ax.set_title("Matched window: Oct 2023 - May 2024")
+ax.set_title("Comments per month, Oct 2023 to May 2024")
 ax.legend(frameon=False, fontsize=6.8)
 plt.setp(ax.xaxis.get_majorticklabels(), rotation=45, ha="right")
 save(fig, "f11_temporal.png")

@@ -85,8 +85,9 @@ def is_real_user(name):
 
 # ---------------------------------------------------------------- load
 print("Loading windowed data ...")
-r = pd.read_parquet(OUT / "reddit_window.parquet")
-y = pd.read_parquet(OUT / "youtube_window.parquet")
+# the cleaned corpus the paper analyses (automated accounts removed)
+r = pd.read_parquet(OUT / "reddit_window_clean.parquet")
+y = pd.read_parquet(OUT / "youtube_window_clean.parquet")
 # comment_id is needed for the reply network; join it back on `index`
 cid = pd.read_csv(ROOT / "data" / "reddit_labeled.csv", usecols=["index", "comment_id"])
 r = r.merge(cid, on="index", how="left")
