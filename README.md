@@ -12,7 +12,8 @@ polarization and interaction structure.
 > **Scale:** ~1.11M labeled Reddit + ~0.38M labeled YouTube comments (≈ **1.49M**
 > stance-labeled points) from a raw crawl of ~3.08M Reddit + ~0.79M YouTube
 > comments. The manuscript analyses **1,382,896** of these: 1,004,629 Reddit and
-> 378,267 YouTube, after restricting both platforms to a matched window and
+> 378,267 YouTube, after restricting Reddit to comments posted from 7 October 2023 to
+> 7 May 2024, keeping the YouTube comments on videos published in that period, and
 > removing automated accounts.
 
 ---
@@ -63,7 +64,7 @@ therefore feeds RQ1 rather than a question of its own.
 
 ## Key Findings
 
-From the manuscript, computed by `06_revision/` over the matched, bot-filtered
+From the manuscript, computed by `06_revision/` over the study-period, bot-filtered
 corpus. The `01_`-`05_` notebooks explore the full labelled corpus and may differ
 in scope; see [Which pipeline produces the paper's numbers](#which-pipeline-produces-the-papers-numbers).
 
@@ -401,10 +402,14 @@ filtered first; the analysis datasets contain only `P`, `I`, `N`.
 
 > **Temporal note.** The study window is **Oct 2023 – May 2024**. Reddit timelines
 > use the real comment timestamp (`created_time`, which also includes a small Aug–Sep
-> 2023 pre-war baseline). YouTube comment timestamps were reconstructed from relative
-> "x ago" strings at scrape time, so YouTube `created_time` reflects the *scrape* date
-> (2024–2026) and is unreliable — all YouTube timelines therefore use `video_date`
-> (the video's publish date), which falls cleanly within the study window.
+> 2023 pre-war baseline). YouTube comment times were collected only as relative
+> strings ("2 years ago", "1 year ago", "5 months ago") and converted to approximate
+> dates on 24 February 2026, so YouTube `created_time` is a coarse bucket, not a
+> timestamp. Comments shown as "2 years ago" (53.9%) were posted inside the study
+> window, those shown in months, weeks or days (11.7%) after it, and those shown as
+> "1 year ago" (34.4%) partly inside it. All YouTube timelines therefore use
+> `video_date` (the video's publish date), and `robustness_subsets.py` checks the
+> results on the comments certainly posted inside the window.
 
 ---
 
@@ -416,7 +421,7 @@ questions.
 | Layer | Corpus | Purpose |
 |---|---|---|
 | `01_`-`05_` notebooks | full labelled corpus (1,110,153 Reddit + 378,267 YouTube) | exploratory analysis, visualisation, method development |
-| **`06_revision/`** | matched window, automated accounts removed (1,004,629 Reddit + 378,267 YouTube) | **every figure and statistic reported in the paper** |
+| **`06_revision/`** | study period (7 Oct 2023 to 7 May 2024), automated accounts removed (1,004,629 Reddit + 378,267 YouTube) | **every figure and statistic reported in the paper** |
 
 `06_revision/` applies two filters the notebooks do not: it restricts both
 platforms to the common 7 October 2023 to 7 May 2024 window, and it removes
@@ -450,6 +455,8 @@ not released (they are keyed to comments that cannot be redistributed). Then:
 | `sentiment_validation.py` | human sentiment validation (`--round1` re-scores the superseded first round) |
 | `reply_mixing_platforms.py` | comment-level reply mixing on Reddit and YouTube |
 | `monthly_stability.py` | month-by-month stability of the RQ1 contrasts |
+| `robustness_subsets.py` | RQ1 results on English-only comments, on comments with and without mentions of religious or ethnic groups, and on a strictly time-matched subset |
+| `video_term_concentration.py` | how concentrated the YouTube classifier's key terms are in a few videos |
 | `make_figs_revision.py` | the revised Figures 2, 3 and 6 |
 
 ## Analysis Modules (01–05)
