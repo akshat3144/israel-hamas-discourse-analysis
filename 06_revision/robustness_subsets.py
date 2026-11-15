@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Do the tone and toxicity comparisons hold in three subsets that remove a known
-weakness of the measurements?
+Do the tone and toxicity comparisons hold in subsets that remove a known weakness
+of the measurements?
 
   english_only   Detoxify and the sentiment tools are trained on English. Comments
                  in another language are identified (non-Latin script, or more
@@ -10,11 +10,6 @@ weakness of the measurements?
                  ethnic group as an identity attack. The comparisons are repeated
                  separately for comments that do and do not mention Jews, Muslims,
                  Arabs or Christians.
-  time_matched   YouTube comment times are relative strings bucketed at scrape time
-                 (24 February 2026). Only the "2 years ago" bucket is certainly
-                 inside the study period, so it is compared with the Reddit
-                 comments posted over the same span (7 October 2023 to 24 February
-                 2024).
 
 Each subset reports the stance-tone association (Cramer's V, RoBERTa and VADER),
 platform toxicity, the share of negative comments that are toxic, and the
@@ -36,9 +31,6 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
 STANCES = ["P", "I", "N"]
 T = 0.5
-SCRAPE_TWO_YEARS = "2024-02-25"     # reconstructed date of the "2 years ago" bucket
-ONE_YEAR = "2025-02-24"             # reconstructed date of the "1 year ago" bucket
-UTC = lambda s: pd.Timestamp(s, tz="UTC")
 res = {}
 
 
@@ -155,7 +147,7 @@ data = {}
 for plat, f, tcol in [("reddit", "reddit_window_clean", "self_text"),
                       ("youtube", "youtube_window_clean", "text")]:
     w = pd.read_parquet(OUT / f"{f}.parquet",
-                        columns=["index", "Label", "vader_label", "created_time", tcol])
+                        columns=["index", "Label", "vader_label", tcol])
     w = w.rename(columns={tcol: "text"}).drop_duplicates("index")
     dx = pd.concat([pd.read_parquet(x) for x in sorted((OUT / "detoxify").glob(f"{plat}_*.parquet"))],
                    ignore_index=True).drop_duplicates("index")
@@ -166,7 +158,6 @@ for plat, f, tcol in [("reddit", "reddit_window_clean", "self_text"),
     d["text"] = d["text"].astype(str)
     d["lang"] = d["text"].map(language)
     d["identity"] = d["text"].str.contains(IDENTITY)
-    d["created"] = pd.to_datetime(d["created_time"], errors="coerce", utc=True)
     data[plat] = d
     print(f"{plat}: {len(d):,} comments")
 
@@ -186,20 +177,8 @@ res["identity_mention_pct"] = {p: round(float(d["identity"].mean() * 100), 1)
 res["identity_mention"] = compare({p: d[d["identity"]] for p, d in data.items()})
 res["identity_no_mention"] = compare({p: d[~d["identity"]] for p, d in data.items()})
 
-# ------------------------------------------------------------------ 3. time matched
-y_bucket = data["youtube"]["created"].dt.strftime("%Y-%m-%d")
-res["youtube_date_buckets_pct"] = {
-    "certainly_inside_period": round(float((y_bucket == SCRAPE_TWO_YEARS).mean() * 100), 1),
-    "late_feb_2024_to_feb_2025": round(float((y_bucket == ONE_YEAR).mean() * 100), 1),
-    "certainly_after_feb_2025": round(float((data["youtube"]["created"] > UTC(ONE_YEAR)).mean() * 100), 1),
-}
-res["time_matched"] = compare({
-    "reddit": data["reddit"][data["reddit"]["created"] < UTC(SCRAPE_TWO_YEARS)],
-    "youtube": data["youtube"][y_bucket == SCRAPE_TWO_YEARS],
-})
-
 # ------------------------------------------------------------------ report
-for name in ["full", "english_only", "identity_mention", "identity_no_mention", "time_matched"]:
+for name in ["full", "english_only", "identity_mention", "identity_no_mention"]:
     r = res[name]
     print(f"\n== {name}")
     for p in ("reddit", "youtube"):
@@ -211,7 +190,6 @@ for name in ["full", "english_only", "identity_mention", "identity_no_mention", 
     print(f"  V ratio {r['v_ratio_roberta']} (VADER {r['v_ratio_vader']})")
 print("\nnon-English %:", res["non_english_pct"])
 print("identity mention %:", res["identity_mention_pct"])
-print("YouTube date buckets %:", res["youtube_date_buckets_pct"])
 
 with open(OUT / "robustness_subsets.json", "w", encoding="utf-8") as f:
     json.dump(res, f, indent=2)

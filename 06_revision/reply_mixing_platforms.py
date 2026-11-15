@@ -81,11 +81,8 @@ def reddit_edges():
 
 def youtube_edges():
     c = pd.read_parquet(OUT / "youtube_window_clean.parquet",
-                        columns=["index", "Label", "author", "video id"])
-    c = c.drop_duplicates("index")
-    meta = pd.read_csv(ROOT / "data" / "youtube_labeled.csv", usecols=["index", "id", "text"])
-    c = c.merge(meta.drop_duplicates("index"), on="index", how="left")
-    c = c.rename(columns={"video id": "thread"})
+                        columns=["index", "id", "text", "Label", "author", "video id"])
+    c = c.drop_duplicates("index").rename(columns={"video id": "thread"})
     c["cid"] = c["id"].astype(str)
     c["top"] = c["cid"].str.split(".").str[0]
     by_id = c.drop_duplicates("cid").set_index("cid")

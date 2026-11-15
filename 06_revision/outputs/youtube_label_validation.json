@@ -1,0 +1,152 @@
+{
+  "items_matched": 134,
+  "items_unmatched": 1,
+  "confidence_filter": {
+    "reddit": {
+      "high": {
+        "n": 90,
+        "irrelevant_pct": 18.9,
+        "stance_accuracy": 0.836,
+        "n_relevant": 73
+      },
+      "medium_low": {
+        "n": 45,
+        "irrelevant_pct": 13.3,
+        "stance_accuracy": 0.59,
+        "n_relevant": 39
+      }
+    },
+    "youtube": {
+      "high": {
+        "n": 61,
+        "irrelevant_pct": 9.8,
+        "stance_accuracy": 0.8,
+        "n_relevant": 55
+      },
+      "medium_low": {
+        "n": 23,
+        "irrelevant_pct": 4.3,
+        "stance_accuracy": 0.591,
+        "n_relevant": 22
+      }
+    }
+  },
+  "new_irrelevant": {
+    "n": 50,
+    "gold": {
+      "N": 28,
+      "R": 16,
+      "I": 4,
+      "P": 2
+    }
+  },
+  "gold_relevant_labelled_irrelevant_pct": 30.6,
+  "gold_neutral_labelled_irrelevant": [
+    28,
+    53
+  ],
+  "gold_distribution": {
+    "N": 53,
+    "P": 33,
+    "I": 25,
+    "R": 23
+  },
+  "new": {
+    "n": 134,
+    "agreement_4class": 0.545,
+    "stance_accuracy_gold_relevant": 0.514,
+    "n_gold_relevant": 111,
+    "kept_n": 61,
+    "kept_irrelevant_pct": 9.8,
+    "kept_stance_accuracy": 0.8,
+    "kept_n_relevant": 55,
+    "gold_irrelevant_n": 23,
+    "gold_irrelevant_labelled": {
+      "R": 16,
+      "I": 5,
+      "N": 2
+    },
+    "gold_irrelevant_kept_pct": 26.1,
+    "kept_confusion_gold_rows": {
+      "P": {
+        "P": 22,
+        "I": 0,
+        "N": 3
+      },
+      "I": {
+        "P": 0,
+        "I": 16,
+        "N": 1
+      },
+      "N": {
+        "P": 2,
+        "I": 5,
+        "N": 6
+      }
+    },
+    "kept_accuracy_by_gold": {
+      "P": 0.88,
+      "I": 0.941,
+      "N": 0.462
+    }
+  },
+  "old": {
+    "n": 134,
+    "agreement_4class": 0.463,
+    "stance_accuracy_gold_relevant": 0.559,
+    "n_gold_relevant": 111,
+    "kept_n": 90,
+    "kept_irrelevant_pct": 15.6,
+    "kept_stance_accuracy": 0.618,
+    "kept_n_relevant": 76,
+    "gold_irrelevant_n": 23,
+    "gold_irrelevant_labelled": {
+      "N": 10,
+      "P": 9,
+      "I": 4
+    },
+    "gold_irrelevant_kept_pct": 60.9,
+    "kept_confusion_gold_rows": {
+      "P": {
+        "P": 18,
+        "I": 5,
+        "N": 5
+      },
+      "I": {
+        "P": 3,
+        "I": 13,
+        "N": 3
+      },
+      "N": {
+        "P": 4,
+        "I": 9,
+        "N": 16
+      }
+    },
+    "kept_accuracy_by_gold": {
+      "P": 0.643,
+      "I": 0.684,
+      "N": 0.552
+    }
+  },
+  "new_label_by_confidence": {
+    "High": {
+      "I": 26,
+      "N": 11,
+      "P": 24,
+      "R": 45
+    },
+    "Low": {
+      "I": 0,
+      "N": 1,
+      "P": 1,
+      "R": 3
+    },
+    "Medium": {
+      "I": 4,
+      "N": 9,
+      "P": 8,
+      "R": 2
+    }
+  }
+}

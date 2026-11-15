@@ -1,0 +1,13 @@
+{
+  "all_confidence": {
+    "n_pairs": 3206,
+    "agreement_pct": 70.9,
+    "kappa": 0.598
+  },
+  "high_confidence": {
+    "n_pairs": 2298,
+    "agreement_pct": 79.5,
+    "kappa": 0.707
+  },
+  "min_rows_apart": 50
+}

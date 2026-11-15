@@ -279,187 +279,187 @@
     }
   },
   "youtube": {
-    "n_docs": 151602,
+    "n_docs": 164291,
     "top_words": [
       [
-        "god",
-        10173
+        "palestinians",
+        14157
       ],
       [
         "dont",
-        10090
-      ],
-      [
-        "palestinians",
-        9701
-      ],
-      [
-        "world",
-        7219
+        12049
       ],
       [
         "land",
-        6966
+        9070
       ],
       [
-        "allah",
-        6326
+        "world",
+        8224
+      ],
+      [
+        "god",
+        7995
       ],
       [
         "free",
-        6065
-      ],
-      [
-        "did",
-        5967
+        7833
       ],
       [
         "right",
-        5719
+        7618
       ],
       [
-        "idf",
-        4979
-      ],
-      [
-        "peace",
-        4927
-      ],
-      [
-        "children",
-        4830
-      ],
-      [
-        "support",
-        4780
-      ],
-      [
-        "years",
-        4598
-      ],
-      [
-        "bless",
-        4436
-      ],
-      [
-        "jews",
-        4408
+        "did",
+        7346
       ],
       [
         "civilians",
-        4365
+        6773
+      ],
+      [
+        "idf",
+        6349
+      ],
+      [
+        "children",
+        6313
+      ],
+      [
+        "support",
+        6262
+      ],
+      [
+        "peace",
+        6145
       ],
       [
         "state",
-        4186
+        6085
+      ],
+      [
+        "years",
+        5761
+      ],
+      [
+        "innocent",
+        5554
+      ],
+      [
+        "stop",
+        5448
+      ],
+      [
+        "jews",
+        5202
       ],
       [
         "country",
-        4102
+        4988
       ],
       [
-        "love",
-        4042
+        "thats",
+        4698
       ]
     ],
     "top_words_by_stance": {
       "P": [
         "palestinians",
-        "allah",
-        "dont",
         "free",
-        "world",
         "land",
+        "dont",
+        "world",
         "right",
-        "did",
-        "children",
-        "god"
+        "years",
+        "genocide",
+        "allah",
+        "children"
       ],
       "I": [
         "god",
         "dont",
         "palestinians",
-        "bless",
         "land",
-        "world",
-        "idf",
         "did",
-        "peace",
+        "idf",
+        "civilians",
+        "right",
+        "world",
         "support"
       ],
       "N": [
-        "dont",
-        "god",
         "peace",
+        "dont",
+        "sides",
+        "innocent",
+        "palestinians",
         "world",
-        "did",
-        "right",
-        "thank",
-        "good",
-        "im",
-        "sides"
+        "children",
+        "stop",
+        "god",
+        "civilians"
       ]
     },
     "lda": [
       [
+        "hamas",
+        "israel",
+        "gaza",
+        "israeli",
+        "did",
+        "civilians",
+        "palestinians",
+        "idf",
+        "people",
+        "like"
+      ],
+      [
         "israel",
         "land",
-        "palestinians",
+        "god",
+        "state",
         "palestinian",
         "jews",
-        "years",
+        "palestinians",
         "people",
-        "state",
-        "gaza",
-        "palestine"
+        "palestine",
+        "peace"
       ],
       [
         "palestine",
-        "allah",
-        "free",
-        "support",
-        "israel",
-        "help",
-        "ya",
-        "muslim",
-        "india",
-        "isreal"
-      ],
-      [
-        "hamas",
-        "people",
-        "just",
-        "dont",
-        "like",
         "war",
-        "know",
-        "did",
-        "think",
-        "israel"
+        "israel",
+        "free",
+        "stop",
+        "support",
+        "right",
+        "genocide",
+        "evil",
+        "stand"
       ],
       [
-        "hamas",
-        "israel",
-        "hai",
-        "gaza",
-        "hostages",
-        "aid",
-        "ke",
-        "ko",
-        "ki",
-        "food"
-      ],
-      [
-        "god",
-        "israel",
         "people",
-        "bless",
-        "love",
-        "thank",
-        "truth",
-        "peace",
+        "dont",
+        "just",
+        "children",
+        "like",
+        "innocent",
         "world",
-        "jesus"
+        "know",
+        "think",
+        "truth"
+      ],
+      [
+        "hai",
+        "th",
+        "october",
+        "israel",
+        "allah",
+        "ko",
+        "west",
+        "occupation",
+        "gaza",
+        "ke"
       ]
     ],
     "nmf": [
@@ -467,93 +467,93 @@
         "israel",
         "stand",
         "support",
-        "love",
         "india",
-        "land",
         "state",
         "hai",
+        "love",
+        "land",
         "gaza",
-        "praying"
+        "defend"
       ],
       [
         "palestine",
         "free",
-        "allah",
         "stand",
+        "allah",
         "support",
         "river",
         "sea",
-        "ya",
         "freedom",
-        "land"
+        "india",
+        "ya"
       ],
       [
         "hamas",
-        "palestinians",
-        "gaza",
         "did",
         "civilians",
+        "palestinians",
         "idf",
-        "hostages",
         "blame",
+        "hostages",
         "attack",
-        "terrorist"
+        "gaza",
+        "condemn"
       ],
       [
         "people",
         "dont",
-        "like",
-        "just",
-        "gaza",
         "war",
-        "know",
+        "gaza",
         "palestinians",
-        "world",
-        "palestinian"
+        "just",
+        "like",
+        "palestinian",
+        "land",
+        "innocent"
       ],
       [
         "god",
         "bless",
-        "protect",
         "idf",
-        "allah",
-        "thank",
+        "protect",
         "love",
-        "jesus",
-        "amen",
-        "lord"
+        "thank",
+        "pray",
+        "soldiers",
+        "stand",
+        "allah"
       ]
     ],
     "tfidf_by_stance": {
       "P": [
         "free",
-        "allah",
         "palestinians",
-        "dont",
-        "world",
         "land",
-        "god",
-        "right"
+        "dont",
+        "right",
+        "world",
+        "genocide",
+        "allah"
       ],
       "I": [
         "god",
-        "bless",
         "dont",
-        "idf",
         "palestinians",
+        "idf",
+        "stand",
         "support",
-        "love",
-        "stand"
+        "did",
+        "bless"
       ],
       "N": [
-        "dont",
-        "god",
         "peace",
+        "dont",
+        "sides",
+        "innocent",
+        "stop",
+        "children",
         "world",
-        "thank",
-        "video",
-        "good",
-        "did"
+        "palestinians"
       ]
     }
   }

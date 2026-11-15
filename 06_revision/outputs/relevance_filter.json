@@ -21,24 +21,24 @@
     }
   },
   "youtube": {
-    "auc_vs_human": 0.7444,
-    "threshold": 0.62,
-    "human_recall": 0.6818,
-    "human_fpr": 0.2477,
-    "n_before": 378267,
-    "n_after": 302791,
-    "removed_pct": 19.95,
-    "cramers_v_before": 0.0394,
-    "cramers_v_after": 0.0394,
+    "auc_vs_human": 0.7452,
+    "threshold": 0.89,
+    "human_recall": 0.2727,
+    "human_fpr": 0.0826,
+    "n_before": 251502,
+    "n_after": 244907,
+    "removed_pct": 2.62,
+    "cramers_v_before": 0.0453,
+    "cramers_v_after": 0.0465,
     "stance_pct_before": {
-      "P": 56.1,
-      "I": 34.73,
-      "N": 9.17
+      "P": 45.97,
+      "I": 40.17,
+      "N": 13.87
     },
     "stance_pct_after": {
-      "P": 56.88,
-      "I": 35.25,
-      "N": 7.87
+      "P": 46.26,
+      "I": 40.02,
+      "N": 13.72
     }
   }
 }

@@ -26,32 +26,32 @@
       ]
     },
     "youtube": {
-      "n": 378232,
-      "cramers_v_roberta": 0.073,
-      "cramers_v_vader": 0.039,
-      "mean_toxicity": 0.088,
-      "pct_toxic": 6.2,
-      "mean_identity_attack": 0.019,
+      "n": 251502,
+      "cramers_v_roberta": 0.064,
+      "cramers_v_vader": 0.045,
+      "mean_toxicity": 0.099,
+      "pct_toxic": 6.9,
+      "mean_identity_attack": 0.022,
       "toxicity_by_stance": {
-        "P": 0.095,
-        "I": 0.085,
-        "N": 0.055
+        "P": 0.106,
+        "I": 0.106,
+        "N": 0.057
       },
       "identity_attack_by_stance": {
-        "P": 0.019,
-        "I": 0.02,
-        "N": 0.008
+        "P": 0.026,
+        "I": 0.021,
+        "N": 0.012
       },
-      "pct_negative_that_are_toxic": 12.3,
-      "ols_I_vs_P": 0.00214,
-      "ols_N_vs_P": -0.02637,
+      "pct_negative_that_are_toxic": 11.5,
+      "ols_I_vs_P": 0.00519,
+      "ols_N_vs_P": -0.05737,
       "ols_N_vs_P_ci95": [
-        -0.02831,
-        -0.02443
+        -0.05944,
+        -0.05531
       ]
     },
-    "v_ratio_roberta": 2.9,
-    "v_ratio_vader": 3.8
+    "v_ratio_roberta": 3.3,
+    "v_ratio_vader": 3.3
   },
   "language_share_pct": {
     "reddit": {
@@ -79,34 +79,34 @@
       "hungarian": 0.0
     },
     "youtube": {
-      "english": 92.24,
-      "non_latin_script": 2.96,
-      "hindi_urdu": 1.86,
-      "indonesian": 1.02,
-      "spanish": 0.58,
-      "french": 0.38,
-      "slovene": 0.21,
-      "portuguese": 0.15,
-      "german": 0.15,
-      "italian": 0.12,
-      "albanian": 0.08,
-      "turkish": 0.07,
-      "catalan": 0.06,
-      "romanian": 0.05,
-      "dutch": 0.03,
+      "english": 92.33,
+      "non_latin_script": 2.94,
+      "hindi_urdu": 1.98,
+      "indonesian": 1.17,
+      "spanish": 0.4,
+      "french": 0.35,
+      "slovene": 0.22,
+      "portuguese": 0.14,
+      "german": 0.12,
+      "italian": 0.09,
+      "albanian": 0.07,
+      "turkish": 0.05,
+      "catalan": 0.05,
+      "romanian": 0.04,
+      "dutch": 0.02,
+      "danish": 0.01,
       "azerbaijani": 0.01,
       "uzbek": 0.01,
-      "norwegian": 0.01,
       "swedish": 0.01,
-      "danish": 0.01,
-      "basque": 0.01,
+      "norwegian": 0.0,
       "finnish": 0.0,
+      "basque": 0.0,
       "hungarian": 0.0
     }
   },
   "non_english_pct": {
     "reddit": 0.8,
-    "youtube": 7.8
+    "youtube": 7.7
   },
   "english_only": {
     "reddit": {
@@ -135,36 +135,36 @@
       ]
     },
     "youtube": {
-      "n": 348896,
-      "cramers_v_roberta": 0.075,
-      "cramers_v_vader": 0.039,
-      "mean_toxicity": 0.089,
-      "pct_toxic": 6.5,
-      "mean_identity_attack": 0.019,
+      "n": 232204,
+      "cramers_v_roberta": 0.062,
+      "cramers_v_vader": 0.041,
+      "mean_toxicity": 0.101,
+      "pct_toxic": 7.3,
+      "mean_identity_attack": 0.022,
       "toxicity_by_stance": {
-        "P": 0.097,
-        "I": 0.087,
-        "N": 0.056
+        "P": 0.109,
+        "I": 0.108,
+        "N": 0.057
       },
       "identity_attack_by_stance": {
-        "P": 0.02,
+        "P": 0.026,
         "I": 0.021,
-        "N": 0.008
+        "N": 0.012
       },
-      "pct_negative_that_are_toxic": 12.3,
-      "ols_I_vs_P": 0.00206,
-      "ols_N_vs_P": -0.02717,
+      "pct_negative_that_are_toxic": 11.6,
+      "ols_I_vs_P": 0.00596,
+      "ols_N_vs_P": -0.05939,
       "ols_N_vs_P_ci95": [
-        -0.0292,
-        -0.02514
+        -0.06157,
+        -0.05722
       ]
     },
-    "v_ratio_roberta": 2.8,
-    "v_ratio_vader": 3.8
+    "v_ratio_roberta": 3.4,
+    "v_ratio_vader": 3.7
   },
   "identity_mention_pct": {
     "reddit": 20.0,
-    "youtube": 6.4
+    "youtube": 6.7
   },
   "identity_mention": {
     "reddit": {
@@ -193,32 +193,32 @@
       ]
     },
     "youtube": {
-      "n": 24279,
-      "cramers_v_roberta": 0.046,
-      "cramers_v_vader": 0.027,
-      "mean_toxicity": 0.148,
-      "pct_toxic": 8.2,
-      "mean_identity_attack": 0.118,
+      "n": 16828,
+      "cramers_v_roberta": 0.062,
+      "cramers_v_vader": 0.038,
+      "mean_toxicity": 0.151,
+      "pct_toxic": 8.3,
+      "mean_identity_attack": 0.119,
       "toxicity_by_stance": {
-        "P": 0.15,
-        "I": 0.151,
-        "N": 0.111
+        "P": 0.161,
+        "I": 0.157,
+        "N": 0.096
       },
       "identity_attack_by_stance": {
-        "P": 0.119,
+        "P": 0.126,
         "I": 0.121,
-        "N": 0.095
+        "N": 0.085
       },
-      "pct_negative_that_are_toxic": 13.5,
-      "ols_I_vs_P": 0.00467,
-      "ols_N_vs_P": -0.03526,
+      "pct_negative_that_are_toxic": 12.4,
+      "ols_I_vs_P": 0.00077,
+      "ols_N_vs_P": -0.05879,
       "ols_N_vs_P_ci95": [
-        -0.04517,
-        -0.02535
+        -0.0671,
+        -0.05049
       ]
     },
-    "v_ratio_roberta": 3.4,
-    "v_ratio_vader": 3.7
+    "v_ratio_roberta": 2.5,
+    "v_ratio_vader": 2.6
   },
   "identity_no_mention": {
     "reddit": {
@@ -247,90 +247,31 @@
       ]
     },
     "youtube": {
-      "n": 353953,
-      "cramers_v_roberta": 0.076,
-      "cramers_v_vader": 0.041,
-      "mean_toxicity": 0.084,
-      "pct_toxic": 6.1,
-      "mean_identity_attack": 0.012,
+      "n": 234674,
+      "cramers_v_roberta": 0.067,
+      "cramers_v_vader": 0.049,
+      "mean_toxicity": 0.096,
+      "pct_toxic": 6.8,
+      "mean_identity_attack": 0.015,
       "toxicity_by_stance": {
-        "P": 0.091,
-        "I": 0.08,
-        "N": 0.053
+        "P": 0.102,
+        "I": 0.102,
+        "N": 0.055
       },
       "identity_attack_by_stance": {
-        "P": 0.013,
-        "I": 0.011,
-        "N": 0.005
+        "P": 0.019,
+        "I": 0.013,
+        "N": 0.007
       },
-      "pct_negative_that_are_toxic": 12.2,
-      "ols_I_vs_P": 0.00039,
-      "ols_N_vs_P": -0.02525,
+      "pct_negative_that_are_toxic": 11.5,
+      "ols_I_vs_P": 0.0048,
+      "ols_N_vs_P": -0.05723,
       "ols_N_vs_P_ci95": [
-        -0.02722,
-        -0.02328
+        -0.05936,
+        -0.0551
       ]
     },
-    "v_ratio_roberta": 2.9,
-    "v_ratio_vader": 3.7
-  },
-  "youtube_date_buckets_pct": {
-    "certainly_inside_period": 53.9,
-    "late_feb_2024_to_feb_2025": 34.4,
-    "certainly_after_feb_2025": 11.7
-  },
-  "time_matched": {
-    "reddit": {
-      "n": 761129,
-      "cramers_v_roberta": 0.209,
-      "cramers_v_vader": 0.148,
-      "mean_toxicity": 0.209,
-      "pct_toxic": 18.2,
-      "mean_identity_attack": 0.062,
-      "toxicity_by_stance": {
-        "P": 0.238,
-        "I": 0.233,
-        "N": 0.086
-      },
-      "identity_attack_by_stance": {
-        "P": 0.064,
-        "I": 0.082,
-        "N": 0.018
-      },
-      "pct_negative_that_are_toxic": 24.2,
-      "ols_I_vs_P": -0.00056,
-      "ols_N_vs_P": -0.07409,
-      "ols_N_vs_P_ci95": [
-        -0.07569,
-        -0.07249
-      ]
-    },
-    "youtube": {
-      "n": 203966,
-      "cramers_v_roberta": 0.072,
-      "cramers_v_vader": 0.036,
-      "mean_toxicity": 0.084,
-      "pct_toxic": 5.7,
-      "mean_identity_attack": 0.019,
-      "toxicity_by_stance": {
-        "P": 0.091,
-        "I": 0.083,
-        "N": 0.052
-      },
-      "identity_attack_by_stance": {
-        "P": 0.02,
-        "I": 0.02,
-        "N": 0.008
-      },
-      "pct_negative_that_are_toxic": 11.3,
-      "ols_I_vs_P": 0.0016,
-      "ols_N_vs_P": -0.02515,
-      "ols_N_vs_P_ci95": [
-        -0.02756,
-        -0.02274
-      ]
-    },
-    "v_ratio_roberta": 2.9,
-    "v_ratio_vader": 4.1
+    "v_ratio_roberta": 3.3,
+    "v_ratio_vader": 3.1
   }
 }

@@ -8,18 +8,18 @@
       "pct": 100.0
     },
     "youtube": {
-      "scored": 378267,
-      "corpus": 378267,
+      "scored": 251502,
+      "corpus": 251502,
       "pct": 100.0
     }
   },
   "by_platform": {
     "toxicity": {
       "reddit_mean": 0.2051,
-      "youtube_mean": 0.0878,
+      "youtube_mean": 0.0992,
       "reddit_pct_over_T": 17.82,
-      "youtube_pct_over_T": 6.21,
-      "rank_biserial": -0.2658,
+      "youtube_pct_over_T": 6.92,
+      "rank_biserial": -0.2026,
       "p": 0.0
     },
     "severe_toxicity": {
@@ -27,39 +27,39 @@
       "youtube_mean": 0.0002,
       "reddit_pct_over_T": 0.01,
       "youtube_pct_over_T": 0.0,
-      "rank_biserial": -0.2601,
+      "rank_biserial": -0.2161,
       "p": 0.0
     },
     "identity_attack": {
       "reddit_mean": 0.0608,
-      "youtube_mean": 0.0187,
+      "youtube_mean": 0.0219,
       "reddit_pct_over_T": 3.1,
-      "youtube_pct_over_T": 0.52,
-      "rank_biserial": -0.2992,
+      "youtube_pct_over_T": 0.58,
+      "rank_biserial": -0.223,
       "p": 0.0
     },
     "insult": {
       "reddit_mean": 0.0975,
-      "youtube_mean": 0.0438,
+      "youtube_mean": 0.0481,
       "reddit_pct_over_T": 8.5,
-      "youtube_pct_over_T": 3.6,
-      "rank_biserial": -0.2433,
+      "youtube_pct_over_T": 3.93,
+      "rank_biserial": -0.1881,
       "p": 0.0
     },
     "threat": {
       "reddit_mean": 0.0146,
-      "youtube_mean": 0.0034,
+      "youtube_mean": 0.0045,
       "reddit_pct_over_T": 0.76,
-      "youtube_pct_over_T": 0.08,
-      "rank_biserial": -0.2674,
+      "youtube_pct_over_T": 0.1,
+      "rank_biserial": -0.1865,
       "p": 0.0
     },
     "obscene": {
       "reddit_mean": 0.0514,
-      "youtube_mean": 0.0098,
+      "youtube_mean": 0.0102,
       "reddit_pct_over_T": 5.25,
-      "youtube_pct_over_T": 0.77,
-      "rank_biserial": -0.2017,
+      "youtube_pct_over_T": 0.81,
+      "rank_biserial": -0.1745,
       "p": 0.0
     }
   },
@@ -159,18 +159,18 @@
     "youtube": {
       "toxicity": {
         "means": {
-          "P": 0.0945,
-          "I": 0.0855,
-          "N": 0.0555
+          "P": 0.1058,
+          "I": 0.1062,
+          "N": 0.0571
         },
         "pct_over_T": {
-          "P": 6.67,
-          "I": 6.06,
-          "N": 3.98
+          "P": 7.22,
+          "I": 7.75,
+          "N": 3.54
         },
-        "eps2": 0.0127,
+        "eps2": 0.0152,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0491
+        "I_vs_P_rank_biserial": 0.0392
       },
       "severe_toxicity": {
         "means": {
@@ -183,69 +183,69 @@
           "I": 0.0,
           "N": 0.0
         },
-        "eps2": 0.0138,
+        "eps2": 0.0139,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0165
+        "I_vs_P_rank_biserial": 0.0322
       },
       "identity_attack": {
         "means": {
-          "P": 0.0194,
-          "I": 0.0205,
-          "N": 0.0084
+          "P": 0.0256,
+          "I": 0.0212,
+          "N": 0.0117
         },
         "pct_over_T": {
-          "P": 0.51,
-          "I": 0.62,
-          "N": 0.19
+          "P": 0.69,
+          "I": 0.59,
+          "N": 0.21
         },
-        "eps2": 0.0175,
+        "eps2": 0.0174,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0196
+        "I_vs_P_rank_biserial": 0.0612
       },
       "insult": {
         "means": {
-          "P": 0.0477,
-          "I": 0.0419,
-          "N": 0.0277
+          "P": 0.0504,
+          "I": 0.0544,
+          "N": 0.0224
         },
         "pct_over_T": {
-          "P": 3.93,
-          "I": 3.44,
-          "N": 2.2
+          "P": 4.06,
+          "I": 4.57,
+          "N": 1.68
         },
-        "eps2": 0.0102,
+        "eps2": 0.0146,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0468
+        "I_vs_P_rank_biserial": 0.0268
       },
       "threat": {
         "means": {
-          "P": 0.0034,
-          "I": 0.0035,
-          "N": 0.0028
+          "P": 0.0041,
+          "I": 0.0048,
+          "N": 0.0049
         },
         "pct_over_T": {
-          "P": 0.08,
-          "I": 0.08,
-          "N": 0.07
+          "P": 0.1,
+          "I": 0.11,
+          "N": 0.11
         },
-        "eps2": 0.0103,
+        "eps2": 0.0047,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0369
+        "I_vs_P_rank_biserial": 0.0177
       },
       "obscene": {
         "means": {
-          "P": 0.0107,
-          "I": 0.0087,
-          "N": 0.0083
+          "P": 0.01,
+          "I": 0.0112,
+          "N": 0.0078
         },
         "pct_over_T": {
-          "P": 0.84,
-          "I": 0.69,
-          "N": 0.7
+          "P": 0.74,
+          "I": 0.93,
+          "N": 0.65
         },
-        "eps2": 0.0116,
+        "eps2": 0.0171,
         "p": 0.0,
-        "I_vs_P_rank_biserial": 0.0486
+        "I_vs_P_rank_biserial": 0.0366
       }
     }
   },
@@ -383,131 +383,131 @@
     },
     "youtube": {
       "roberta": {
-        "n": 378267,
-        "n_toxic": 23502,
-        "n_negative": 170342,
-        "pct_toxic_that_are_negative": 89.0,
-        "pct_negative_that_are_toxic": 12.3
+        "n": 251502,
+        "n_toxic": 17412,
+        "n_negative": 137126,
+        "pct_toxic_that_are_negative": 90.9,
+        "pct_negative_that_are_toxic": 11.5
       },
       "vader": {
-        "n": 378267,
-        "n_toxic": 23502,
-        "n_negative": 118452,
-        "pct_toxic_that_are_negative": 66.1,
-        "pct_negative_that_are_toxic": 13.1
+        "n": 251502,
+        "n_toxic": 17412,
+        "n_negative": 93978,
+        "pct_toxic_that_are_negative": 67.5,
+        "pct_negative_that_are_toxic": 12.5
       },
       "textblob": {
-        "n": 378267,
-        "n_toxic": 23502,
-        "n_negative": 45159,
-        "pct_toxic_that_are_negative": 35.0,
-        "pct_negative_that_are_toxic": 18.2
+        "n": 251502,
+        "n_toxic": 17412,
+        "n_negative": 34837,
+        "pct_toxic_that_are_negative": 35.4,
+        "pct_negative_that_are_toxic": 17.7
       },
-      "spearman_vader_toxicity": -0.3018,
-      "spearman_roberta_toxicity": -0.4842,
+      "spearman_vader_toxicity": -0.2996,
+      "spearman_roberta_toxicity": -0.4682,
       "ols": {
-        "r2": 0.0628,
-        "n": 378267,
+        "r2": 0.062,
+        "n": 251502,
         "coef": {
           "intercept": {
-            "b": 0.09818,
+            "b": 0.10598,
             "ci95": [
-              0.09728,
-              0.09908
+              0.10477,
+              0.10719
             ],
             "p": 0.0
           },
           "vader_compound": {
-            "b": -0.09517,
+            "b": -0.0946,
             "ci95": [
-              -0.09653,
-              -0.09382
+              -0.09626,
+              -0.09294
             ],
             "p": 0.0
           },
           "I_vs_P": {
-            "b": -0.00254,
+            "b": 0.00206,
             "ci95": [
-              -0.00392,
-              -0.00115
+              0.00025,
+              0.00388
             ],
-            "p": 0.00033347758528558296
+            "p": 0.026097688379093802
           },
           "N_vs_P": {
-            "b": -0.03275,
+            "b": -0.05591,
             "ci95": [
-              -0.03472,
-              -0.03079
+              -0.05799,
+              -0.05384
             ],
-            "p": 6.095299247724344e-234
+            "p": 0.0
           }
         }
       },
       "ols_no_sentiment": {
-        "r2": 0.0029,
-        "n": 378267,
+        "r2": 0.0062,
+        "n": 251502,
         "coef": {
           "intercept": {
-            "b": 0.09454,
+            "b": 0.10578,
             "ci95": [
-              0.09364,
-              0.09545
+              0.10453,
+              0.10703
             ],
             "p": 0.0
           },
           "I_vs_P": {
-            "b": -0.00905,
+            "b": 0.00044,
             "ci95": [
-              -0.01048,
-              -0.00762
+              -0.00144,
+              0.00232
             ],
-            "p": 2.3992616730564842e-35
+            "p": 0.6455099279720746
           },
           "N_vs_P": {
-            "b": -0.03908,
+            "b": -0.04867,
             "ci95": [
-              -0.04108,
-              -0.03707
+              -0.05076,
+              -0.04658
             ],
             "p": 0.0
           }
         }
       },
       "ols_roberta": {
-        "r2": 0.0983,
-        "n": 378267,
+        "r2": 0.0911,
+        "n": 251502,
         "coef": {
           "intercept": {
-            "b": 0.07267,
+            "b": 0.07099,
             "ci95": [
-              0.07191,
-              0.07343
+              0.06994,
+              0.07204
             ],
             "p": 0.0
           },
           "rb_score": {
-            "b": -0.09958,
+            "b": -0.10644,
             "ci95": [
-              -0.10056,
-              -0.09861
+              -0.1077,
+              -0.10519
             ],
             "p": 0.0
           },
           "I_vs_P": {
-            "b": 0.00215,
+            "b": 0.00519,
             "ci95": [
-              0.00079,
-              0.00352
+              0.0034,
+              0.00698
             ],
-            "p": 0.0019697863480140337
+            "p": 1.3552245506240694e-08
           },
           "N_vs_P": {
-            "b": -0.02637,
+            "b": -0.05737,
             "ci95": [
-              -0.02831,
-              -0.02443
+              -0.05944,
+              -0.05531
             ],
-            "p": 8.423078051458951e-157
+            "p": 0.0
           }
         }
       }

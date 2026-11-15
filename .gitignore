@@ -110,3 +110,23 @@ springer_submission/overleaf_project/
 
 !references/
 !references/*.json
+
+# Raghav package: comment data and run outputs stay local
+Raghav/output/
+
+# local GPU environment and scoring logs
+.venv_gpu/
+07_youtube_relabel/*.log
+07_youtube_relabel/*.err
+
+# relabelled YouTube data, exact dates and raw scrapes: comment ids, text and the
+# labeller's reasoning stay local (platform terms restrict redistribution)
+Raghav/
+Raghav.zip
+css_yt_labels_dates/
+00_data_collection_and_labeling/yt_raw/
+# score shards keyed by row index, like roberta/ and detoxify/
+06_revision/outputs/roberta_new/
+06_revision/outputs/detoxify_new/
+06_revision/outputs/roberta_youtube_v1/
+06_revision/outputs/detoxify_youtube_v1/

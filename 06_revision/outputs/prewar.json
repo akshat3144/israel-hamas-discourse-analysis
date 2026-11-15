@@ -1,0 +1,134 @@
+{
+  "reddit": {
+    "pre_war": {
+      "n": 41730,
+      "stance_pct": {
+        "P": 17.8,
+        "I": 17.2,
+        "N": 65.0
+      },
+      "pct_negative": 50.2,
+      "pct_negative_by_stance": {
+        "P": 75.1,
+        "I": 66.6,
+        "N": 38.9
+      },
+      "mean_tone_by_stance": {
+        "P": -0.595,
+        "I": -0.49,
+        "N": -0.225
+      },
+      "cramers_v_roberta": 0.22,
+      "cramers_v_vader": 0.16,
+      "pct_toxic": 11.3,
+      "mean_toxicity_by_stance": {
+        "P": 0.227,
+        "I": 0.177,
+        "N": 0.096
+      },
+      "partisan_minus_neutral_toxicity": 0.106
+    },
+    "war": {
+      "n": 1004629,
+      "stance_pct": {
+        "P": 45.4,
+        "I": 36.1,
+        "N": 18.6
+      },
+      "pct_negative": 71.1,
+      "pct_negative_by_stance": {
+        "P": 78.3,
+        "I": 76.4,
+        "N": 43.1
+      },
+      "mean_tone_by_stance": {
+        "P": -0.609,
+        "I": -0.584,
+        "N": -0.265
+      },
+      "cramers_v_roberta": 0.21,
+      "cramers_v_vader": 0.149,
+      "pct_toxic": 17.8,
+      "mean_toxicity_by_stance": {
+        "P": 0.236,
+        "I": 0.229,
+        "N": 0.085
+      },
+      "partisan_minus_neutral_toxicity": 0.147
+    },
+    "composition": {
+      "pct_negative": {
+        "pre_war": 50.108,
+        "pre_war_at_war_mix": 65.373,
+        "war": 71.145,
+        "share_of_change_from_mix": 0.726
+      },
+      "mean_toxicity": {
+        "pre_war": 0.133,
+        "pre_war_at_war_mix": 0.185,
+        "war": 0.206,
+        "share_of_change_from_mix": 0.712
+      }
+    }
+  },
+  "youtube": {
+    "pre_war": {
+      "n": 729,
+      "stance_pct": {
+        "P": 55.0,
+        "I": 37.0,
+        "N": 8.0
+      },
+      "pct_negative": 34.2,
+      "pct_negative_by_stance": {
+        "P": 35.4,
+        "I": 28.9,
+        "N": 50.0
+      },
+      "mean_tone_by_stance": {
+        "P": -0.118,
+        "I": 0.076,
+        "N": -0.364
+      },
+      "cramers_v_roberta": 0.136,
+      "cramers_v_vader": 0.078,
+      "pct_toxic": 7.5,
+      "mean_toxicity_by_stance": {
+        "P": 0.132,
+        "I": 0.099,
+        "N": 0.063
+      },
+      "partisan_minus_neutral_toxicity": 0.055,
+      "n_videos": 17
+    },
+    "war": {
+      "n": 251502,
+      "stance_pct": {
+        "P": 46.0,
+        "I": 40.2,
+        "N": 13.9
+      },
+      "pct_negative": 54.5,
+      "pct_negative_by_stance": {
+        "P": 53.9,
+        "I": 53.9,
+        "N": 58.5
+      },
+      "mean_tone_by_stance": {
+        "P": -0.327,
+        "I": -0.282,
+        "N": -0.409
+      },
+      "cramers_v_roberta": 0.064,
+      "cramers_v_vader": 0.045,
+      "pct_toxic": 6.9,
+      "mean_toxicity_by_stance": {
+        "P": 0.106,
+        "I": 0.106,
+        "N": 0.057
+      },
+      "partisan_minus_neutral_toxicity": 0.049,
+      "n_videos": 1815
+    }
+  }
+}

@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Human validation showed that 10-16% of the analytic corpus is off-topic content
-carrying a stance label, and that the model's own confidence tier does not catch
-it. This builds an explicit relevance filter, validates it against the human
+Human validation shows that part of the analytic corpus is off-topic content
+carrying a stance label. This builds an explicit relevance filter, validates it against the human
 annotations, applies it, and re-runs the headline statistics on the cleaned
 corpus so we can say whether the findings depend on the contamination.
 
@@ -32,38 +31,46 @@ LABELED = ROOT / "00_data_collection_and_labeling" / "outputs"
 OUT = HERE / "outputs"
 VAL = HERE / "validation"
 
-SOURCES = {
-    "reddit": (LABELED / "reddit_labeled_full.jsonl", "self_text"),
-    "youtube": (LABELED / "youtube_labeled_full.jsonl", "text"),
-}
+REDDIT_LABELS = LABELED / "reddit_labeled_full.jsonl"
 CAP = 120_000
 SEED = 20240507
 
 
-def sample_training(path, field, rng):
+def labelled_rows(platform):
+    """(label, confidence, text) for every labelled comment of a platform, before
+    any filtering. YouTube uses the relabelled comments."""
+    if platform == "reddit":
+        with REDDIT_LABELS.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                yield row.get("Label"), row.get("Confidence"), row.get("self_text")
+    else:
+        text = pd.read_parquet(ROOT / "data" / "youtube_merged.parquet",
+                               columns=["id", "text"]).set_index("id")["text"]
+        with (ROOT / "css_yt_labels_dates" / "youtube_relabeled.jsonl").open("r", encoding="utf-8") as fh:
+            for line in fh:
+                row = json.loads(line)
+                yield row.get("Label"), row.get("Confidence"), text.get(row["id"])
+
+
+def sample_training(platform, rng):
     """High-confidence items only: R (irrelevant) vs P/I/N (on topic)."""
     pos, neg = [], []          # pos = irrelevant
-    with path.open("r", encoding="utf-8") as fh:
-        for line in fh:
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if row.get("Confidence") != "High":
-                continue
-            lab = row.get("Label")
-            txt = row.get(field)
-            if not isinstance(txt, str):
-                continue
-            txt = " ".join(txt.split())
-            if not (3 <= len(txt) <= 2000):
-                continue
-            if lab == "R":
-                if len(pos) < CAP and rng.random() < 0.30:
-                    pos.append(txt)
-            elif lab in ("P", "I", "N"):
-                if len(neg) < CAP and rng.random() < 0.12:
-                    neg.append(txt)
+    for lab, conf, txt in labelled_rows(platform):
+        if conf != "High" or not isinstance(txt, str):
+            continue
+        txt = " ".join(txt.split())
+        if not (3 <= len(txt) <= 2000):
+            continue
+        if lab == "R":
+            if len(pos) < CAP and rng.random() < 0.30:
+                pos.append(txt)
+        elif lab in ("P", "I", "N"):
+            if len(neg) < CAP and rng.random() < 0.12:
+                neg.append(txt)
     return pos, neg
 
 
@@ -103,10 +110,10 @@ def main():
     gold = human_gold()
     results = {}
 
-    for platform, (path, field) in SOURCES.items():
+    for platform in ("reddit", "youtube"):
         print(f"\n{'='*64}\n{platform}")
         print("  sampling training data ...", flush=True)
-        pos, neg = sample_training(path, field, rng)
+        pos, neg = sample_training(platform, rng)
         print(f"    irrelevant={len(pos):,}  on-topic={len(neg):,}")
 
         X = pos + neg

@@ -18,7 +18,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import cohen_kappa_score
 
-from label_noise_sensitivity import cramers_v
+from rq1_tone import cramers_v
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"

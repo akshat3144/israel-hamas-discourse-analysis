@@ -159,6 +159,14 @@ def main():
     blind = pd.read_csv(VAL / "validation_blind.csv", encoding="utf-8-sig").fillna("")
     blind = blind.set_index("item_id")
     key = pd.read_csv(VAL / "validation_key.csv", encoding="utf-8-sig").set_index("item_id")
+    # YouTube rows are renumbered in the rebuilt corpus, so YouTube items are looked up
+    # through their comment id (07_youtube_relabel/validate_new_labels.py)
+    yt_ids = pd.read_csv(OUT / "youtube_validation_items.csv").set_index("item_id")["id"]
+    merged_ids = pd.read_parquet(HERE.parent / "data" / "youtube_merged.parquet", columns=["id"])["id"]
+    pos = pd.Series(range(len(merged_ids)), index=merged_ids)
+    is_yt = key["platform"] == "youtube"
+    key.loc[is_yt, "row_index"] = [int(pos[yt_ids[i]]) if i in yt_ids.index else -1
+                                   for i in key.index[is_yt]]
     h = pd.concat([read_book(A1), read_book(A2)], axis=1).join(blind["platform"])
     assert len(h) == 270 and h[[A1, A2]].notna().all().all()
 
@@ -243,35 +251,34 @@ def main():
     print("joint:", json.dumps(joint, indent=1))
 
     # ---------------------------------------------------------------- platform
-    # The paper's two RQ1 tone claims, re-asked on human labels (High tier, the
-    # analysed corpus). (a) overall negativity per platform, reweighted from the
-    # stance-balanced sample to each platform's corpus stance mix; (b) the
-    # stance x tone association with human labels for BOTH stance and tone.
-    from label_noise_sensitivity import cramers_v
-    from rq1_tone import validation_items
+    # The paper's two RQ1 tone claims, re-asked on human labels alone, using every
+    # validation comment the annotators gave a stance (P/I/N). (a) Overall negativity
+    # per platform, post-stratified from the stance-balanced sample to each platform's
+    # corpus stance mix; (b) the stance x tone association with human labels for BOTH
+    # stance and tone.
+    from rq1_tone import cramers_v, stance_gold
     mix = {}
     for plat, f in (("reddit", "reddit_window_clean"), ("youtube", "youtube_window_clean")):
         lab = pd.read_parquet(OUT / f"{f}.parquet", columns=["Label"])["Label"]
         mix[plat] = lab.value_counts(normalize=True).reindex(["P", "I", "N"]).to_dict()
-    hk = h.join(key[["model_label", "confidence"]])
-    hk = hk.join(validation_items()[["gold"]].rename(columns={"gold": "stance_gold"}))
-    hi = hk[hk["confidence"] == "High"]
+    hk = h.join(stance_gold().rename("stance_gold"))
+    hk = hk[hk["stance_gold"].isin(["P", "I", "N"]) & hk["gold"].notna()]
     rng = np.random.default_rng(SEED)
 
     def wneg(s, col, plat):
-        return sum(mix[plat][st] * (s.loc[s.model_label == st, col] == "negative").mean()
+        return sum(mix[plat][st] * (s.loc[s.stance_gold == st, col] == "negative").mean()
                    for st in ("P", "I", "N"))
 
-    plat_cmp = {"stance_mix": mix}
+    plat_cmp = {"stance_mix": mix, "n": hk["platform"].value_counts().to_dict()}
     for col in ("gold", "roberta", "vader", "textblob"):
-        est = {p: wneg(hi[hi.platform == p], col, p) for p in ("reddit", "youtube")}
+        est = {p: wneg(hk[hk.platform == p], col, p) for p in ("reddit", "youtube")}
         diffs = []
         for _ in range(N_BOOT):
             b = {}
             for p in ("reddit", "youtube"):
-                s_ = hi[hi.platform == p]
+                s_ = hk[hk.platform == p]
                 s_ = pd.concat([g.sample(len(g), replace=True, random_state=int(rng.integers(1e9)))
-                                for _, g in s_.groupby("model_label")])
+                                for _, g in s_.groupby("stance_gold")])
                 b[p] = wneg(s_, col, p)
             diffs.append(b["reddit"] - b["youtube"])
         plat_cmp[f"pct_negative_{col}"] = {
@@ -281,16 +288,18 @@ def main():
     for col in ("gold", "roberta", "vader"):
         out = {}
         for p in ("reddit", "youtube"):
-            s_ = hk[hk.stance_gold.notna() & (hk.platform == p)]
+            s_ = hk[hk.platform == p]
             bs = []
             for _ in range(N_BOOT):
                 b = s_.sample(len(s_), replace=True, random_state=int(rng.integers(1e9)))
                 bs.append(cramers_v(b["stance_gold"], b[col]))
             out[p] = {"n": int(len(s_)), "v": round(cramers_v(s_["stance_gold"], s_[col]), 3),
-                      "ci95": [round(float(x), 3) for x in np.percentile(bs, [2.5, 97.5])]}
+                      "ci95": [round(float(x), 3) for x in np.percentile(bs, [2.5, 97.5])],
+                      "pct_negative_by_stance": {st: round(float((s_.loc[s_.stance_gold == st, col] == "negative").mean() * 100), 1)
+                                                 for st in ("P", "I", "N")}}
         out["ratio"] = round(out["reddit"]["v"] / out["youtube"]["v"], 2)
         plat_cmp[f"stance_tone_v_{col}"] = out
-    res["platform_comparison_high_tier"] = plat_cmp
+    res["platform_comparison_human"] = plat_cmp
     print("platform comparison:", json.dumps(plat_cmp, indent=1))
 
     h.drop(columns=[]).to_csv(OUT / f"sentiment_validation_items{TAG}.csv")

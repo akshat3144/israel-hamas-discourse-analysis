@@ -65,7 +65,7 @@ for ax, plat in zip(axes, ["reddit", "youtube"]):
     ax.set_title(f"{PNAME[plat]}  (Cramér's V = {st['cramers_v']:.3f})")
     ax.set_ylabel("mean RoBERTa score")
     ax.set_ylim(-0.7, 0.1)
-fig.suptitle("Mean tone by stance: large differences on Reddit, small on YouTube", y=1.04)
+fig.suptitle("Mean tone by stance on each platform", y=1.04)
 save(fig, "f02_sentiment_by_stance.png")
 
 # ---------------------------------------------------------------- 3. instrument agreement

@@ -12,16 +12,16 @@
     "unanimous_mean_rb_score": -0.389
   },
   "youtube": {
-    "n": 378267,
+    "n": 251502,
     "kappa": {
-      "vader_vs_roberta": 0.4133,
-      "vader_vs_textblob": 0.2909,
-      "textblob_vs_roberta": 0.1746
+      "vader_vs_roberta": 0.3725,
+      "vader_vs_textblob": 0.283,
+      "textblob_vs_roberta": 0.1514
     },
-    "unanimous_pct": 31.7,
-    "unanimous_pct_negative": 25.9,
-    "unanimous_cramers_v": 0.0647,
-    "unanimous_mean_rb_score": 0.0064
+    "unanimous_pct": 29.0,
+    "unanimous_pct_negative": 34.5,
+    "unanimous_cramers_v": 0.0673,
+    "unanimous_mean_rb_score": -0.1448
   },
-  "unanimous_rank_biserial_youtube_vs_reddit": -0.3514
+  "unanimous_rank_biserial_youtube_vs_reddit": -0.2261
 }

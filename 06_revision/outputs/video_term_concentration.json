@@ -1,116 +1,111 @@
 {
-  "n_comments": 378267,
-  "n_videos": 1753,
+  "n_comments": 251502,
+  "n_videos": 1815,
   "terms": {
     "hamas": {
-      "n_comments": 32019,
-      "n_videos": 1285,
-      "top3_video_share_pct": 10.1
-    },
-    "israel": {
-      "n_comments": 59620,
-      "n_videos": 1421,
-      "top3_video_share_pct": 6.5
+      "n_comments": 33544,
+      "n_videos": 1378,
+      "top3_video_share_pct": 9.1
     },
     "palestine": {
-      "n_comments": 29051,
-      "n_videos": 1212,
-      "top3_video_share_pct": 4.6
+      "n_comments": 25194,
+      "n_videos": 1256,
+      "top3_video_share_pct": 3.7
+    },
+    "israel": {
+      "n_comments": 50350,
+      "n_videos": 1487,
+      "top3_video_share_pct": 6.3
+    },
+    "war": {
+      "n_comments": 13548,
+      "n_videos": 1192,
+      "top3_video_share_pct": 4.3
     },
     "sides": {
-      "n_comments": 2232,
-      "n_videos": 484,
-      "top3_video_share_pct": 7.9
-    },
-    "palestinians": {
-      "n_comments": 15322,
-      "n_videos": 1034,
-      "top3_video_share_pct": 9.3
-    },
-    "explanation": {
-      "n_comments": 339,
-      "n_videos": 144,
-      "top3_video_share_pct": 17.7
-    },
-    "alex": {
-      "n_comments": 56,
-      "n_videos": 26,
-      "top3_video_share_pct": 53.6
-    },
-    "issue": {
-      "n_comments": 1225,
-      "n_videos": 423,
-      "top3_video_share_pct": 6.4
-    },
-    "terrorists": {
-      "n_comments": 3175,
-      "n_videos": 681,
-      "top3_video_share_pct": 7.5
-    },
-    "genocide": {
-      "n_comments": 5554,
-      "n_videos": 797,
+      "n_comments": 2849,
+      "n_videos": 561,
       "top3_video_share_pct": 8.6
     },
-    "podcast": {
-      "n_comments": 173,
-      "n_videos": 54,
-      "top3_video_share_pct": 44.5
-    },
-    "unrwa": {
-      "n_comments": 355,
-      "n_videos": 126,
-      "top3_video_share_pct": 42.0
-    },
-    "palastine": {
-      "n_comments": 1018,
-      "n_videos": 383,
-      "top3_video_share_pct": 7.2
-    },
-    "conflict": {
-      "n_comments": 2571,
-      "n_videos": 558,
-      "top3_video_share_pct": 7.5
-    },
-    "palestine hamas": {
-      "n_comments": 7,
-      "n_videos": 7,
-      "top3_video_share_pct": 42.9
-    },
-    "nazis": {
-      "n_comments": 587,
-      "n_videos": 223,
-      "top3_video_share_pct": 13.1
-    },
-    "islamic": {
-      "n_comments": 1330,
-      "n_videos": 482,
-      "top3_video_share_pct": 6.8
-    },
-    "jerusalem": {
-      "n_comments": 1617,
-      "n_videos": 420,
-      "top3_video_share_pct": 12.2
-    },
-    "shalom": {
-      "n_comments": 953,
-      "n_videos": 218,
-      "top3_video_share_pct": 12.4
-    },
-    "children": {
-      "n_comments": 7856,
-      "n_videos": 847,
-      "top3_video_share_pct": 8.2
+    "peace": {
+      "n_comments": 6839,
+      "n_videos": 896,
+      "top3_video_share_pct": 4.7
     },
     "free": {
-      "n_comments": 17751,
-      "n_videos": 1098,
-      "top3_video_share_pct": 3.6
+      "n_comments": 15096,
+      "n_videos": 1133,
+      "top3_video_share_pct": 2.9
+    },
+    "free palestine": {
+      "n_comments": 9483,
+      "n_videos": 973,
+      "top3_video_share_pct": 3.2
+    },
+    "netanyahu": {
+      "n_comments": 3281,
+      "n_videos": 703,
+      "top3_video_share_pct": 11.9
+    },
+    "occupation": {
+      "n_comments": 2946,
+      "n_videos": 641,
+      "top3_video_share_pct": 6.6
+    },
+    "wars": {
+      "n_comments": 948,
+      "n_videos": 415,
+      "top3_video_share_pct": 5.6
+    },
+    "freepalestine": {
+      "n_comments": 752,
+      "n_videos": 260,
+      "top3_video_share_pct": 11.6
+    },
+    "genocide": {
+      "n_comments": 4904,
+      "n_videos": 824,
+      "top3_video_share_pct": 10.1
+    },
+    "humanity": {
+      "n_comments": 3252,
+      "n_videos": 691,
+      "top3_video_share_pct": 11.9
+    },
+    "terrorist": {
+      "n_comments": 3957,
+      "n_videos": 752,
+      "top3_video_share_pct": 8.3
+    },
+    "terrorists": {
+      "n_comments": 3411,
+      "n_videos": 737,
+      "top3_video_share_pct": 6.5
+    },
+    "violence": {
+      "n_comments": 1189,
+      "n_videos": 399,
+      "top3_video_share_pct": 7.8
+    },
+    "hypocrisy": {
+      "n_comments": 754,
+      "n_videos": 302,
+      "top3_video_share_pct": 15.8
+    },
+    "apartheid": {
+      "n_comments": 1642,
+      "n_videos": 496,
+      "top3_video_share_pct": 6.2
+    },
+    "stand israel": {
+      "n_comments": 10,
+      "n_videos": 10,
+      "top3_video_share_pct": 30.0
     },
     "allah": {
-      "n_comments": 11276,
-      "n_videos": 783,
-      "top3_video_share_pct": 9.0
+      "n_comments": 4470,
+      "n_videos": 660,
+      "top3_video_share_pct": 6.5
     }
   }
 }

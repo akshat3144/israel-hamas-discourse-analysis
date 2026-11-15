@@ -9,12 +9,13 @@ cleaning, five analysis modules, and a revision pipeline answering three researc
 questions about emotional tone and toxicity, topics and vocabulary, and
 polarization and interaction structure.
 
-> **Scale:** ~1.11M labeled Reddit + ~0.38M labeled YouTube comments (≈ **1.49M**
-> stance-labeled points) from a raw crawl of ~3.08M Reddit + ~0.79M YouTube
-> comments. The manuscript analyses **1,382,896** of these: 1,004,629 Reddit and
-> 378,267 YouTube, after restricting Reddit to comments posted from 7 October 2023 to
-> 7 May 2024, keeping the YouTube comments on videos published in that period, and
-> removing automated accounts.
+> **Scale:** a raw crawl of ~3.08M Reddit comments and 797,927 YouTube comments on
+> 2,050 videos. The manuscript analyses **1,256,131** comments: 1,004,629 Reddit and
+> **251,502 YouTube** (on 1,815 videos). Reddit is restricted to comments posted from
+> 7 October 2023 to 7 May 2024 with automated accounts removed. YouTube was
+> relabelled after the scrape and is restricted to high-confidence P/I/N comments
+> whose exact posting time (from the YouTube Data API) falls in the same period.
+> The first YouTube labelling run is superseded.
 
 ---
 
@@ -71,15 +72,14 @@ in scope; see [Which pipeline produces the paper's numbers](#which-pipeline-prod
 - **Affective tone is politicised on Reddit, only weakly coupled to stance on
   YouTube.** With RoBERTa, the sentiment instrument closest to human labels, both
   Reddit partisan camps are strongly negative and neutrals far less so (Cramer's
-  V = 0.210), while on YouTube the stances sit much closer together (V = 0.073).
-  VADER gives the same contrast (0.149 vs 0.039), human labels reproduce it (0.355
-  vs 0.175), and it holds in every full month of the window. Human labels do *not*
-  reproduce a platform difference in overall negativity, so the paper makes no claim
-  that Reddit is more negative.
-- **Toxicity is not strong negativity.** Scored with Detoxify on all 1.38M
-  comments, most toxic comments are negative, yet only about one negative Reddit
-  comment in four is toxic. The two partisan camps are equally toxic, and both are
-  more toxic than neutral comments.
+  V = 0.210), while on YouTube the stances sit much closer together (V = 0.064,
+  3.3 times weaker). The VADER and human-label contrasts, and the month-by-month
+  check, are in `06_revision/outputs/` and the manuscript. The paper makes no claim
+  that Reddit is more negative overall.
+- **Toxicity is not strong negativity.** Scored with Detoxify on all 1.26M
+  comments, 17.8% of Reddit and 6.9% of YouTube comments are toxic. Of negative
+  comments, 23.9% are toxic on Reddit and 11.5% on YouTube, so most negative
+  comments are not toxic on either platform.
 - **Vocabulary splits by platform, not just by stance.** Reddit argues in political
   and legal terms, YouTube in devotional and slogan terms, with a large
   Hindi/Urdu and Arabic-script stream absent from the Reddit sample.
@@ -87,23 +87,27 @@ in scope; see [Which pipeline produces the paper's numbers](#which-pipeline-prod
   homophily at 0.643, a textbook echo chamber. The user-user reply graph for the
   *same users* gives 0.406, below chance and disassortative (Newman r = -0.184
   against a degree-preserving null centred on zero), with 62.4% of partisan
-  replies crossing the divide. YouTube shows the same distinction at the comment
-  level: partisans mostly answer their own side (41.7% cross), but within a video
-  they cross slightly more than its audience predicts, so the clustering sits in
-  who watches which video, not in whom people reply to. On both platforms
-  cross-stance replies are more negative but not more toxic than that negativity
-  accounts for.
-- **Stance classifiers transfer poorly across platforms** (macro-F1 0.628 within
-  Reddit, 0.469 within YouTube, lower across), and length matching leaves the gap
-  unchanged, so it reflects vocabulary rather than comment length.
+  replies crossing the divide. On YouTube, 54.0% of single replies between
+  partisans cross the divide, against 47.6% under a within-video shuffle (z = 32),
+  so partisans cross somewhat more than the video's audience predicts.
+  `06_revision/thread_homophily.py` gives thread (post or video) homophily with a
+  chance baseline on both platforms. On both platforms cross-stance replies are
+  more negative but not more toxic than that negativity accounts for.
+- **Stance classifiers transfer poorly across platforms.** Macro-F1 is 0.628
+  (Reddit to Reddit), 0.611 (YouTube to YouTube), 0.456 (Reddit to YouTube) and
+  0.469 (YouTube to Reddit). The mean transfer gap is 0.157 raw and 0.162
+  length-matched, so it reflects vocabulary rather than comment length.
 
 ### Label quality
 
 Three annotators independently labelled a stratified 270-comment sample blind
 (Krippendorff's alpha = 0.796). Against that gold standard the automated labels are
-**0.836** accurate on Reddit but **0.618** on YouTube, and roughly one comment in
-six carries a stance label humans judge irrelevant. The manuscript reports this in
-full and shows the platform contrast survives three separate robustness checks.
+**0.836** accurate on Reddit. The rebuilt YouTube labels (Llama-3.3-70B with each
+comment shown alongside its video's channel, title and description) reach **0.800**
+on high-confidence kept labels (n = 55), up from 0.618 in the first run, and 9.8%
+of kept comments are judged irrelevant, down from 15.6%. High-confidence
+test-retest agreement is 79.5% (kappa 0.707). The manuscript reports this in full
+(`validate_new_labels.py`, `retest_consistency.py`).
 
 The same 270 comments were also labelled for **sentiment** by two annotators, with a
 third adjudicating disagreements (Cohen's kappa = 0.78). Against those labels
@@ -124,8 +128,8 @@ themselves**.
 | `06_revision/validation/` | the 270-item human validation set: blind sheets, the three annotators' stance responses, the key, and the sentiment labels (`sentiment_labels*.csv`) |
 | `06_revision/figs/` | every figure in the paper |
 | `00_data_collection_and_labeling/` | collection scripts, the LLM labelling pipeline, and the annotation guidelines |
-| `00_.../outputs/youtube_video_index.csv` | the 2,637 videos used in the video-context experiment |
-| `01_`–`06_` | all analysis code and notebooks |
+| `00_.../outputs/youtube_video_index.csv` | index of the YouTube videos |
+| `01_`–`07_` | all analysis code and notebooks |
 | `references/` | the citation audit: which passage in each cited paper supports which claim |
 
 **Not released: the Reddit and YouTube comment corpora, and video titles and
@@ -170,7 +174,7 @@ israel_hamas_discourse_analysis/
 │   │       ├── resume_comments.py           resume scraping from existing metadata
 │   │       ├── backfill_aug_sep_2023.py     extend window back to Aug–Sep 2023
 │   │       ├── fetch_transcripts.py         captions via youtube-transcript-api
-│   │       ├── fix_comments_date_csv.py     relative "x days ago" → ISO dates
+│   │       ├── fix_comments_date_csv.py     original relative-date conversion (superseded by API dates)
 │   │       └── runner.py
 │   └── outputs/                             intermediate + labeled artifacts (gitignored)
 │
@@ -200,9 +204,20 @@ israel_hamas_discourse_analysis/
 │   ├── scripts/toxicity_assessment.py
 │   └── outputs/
 │
+├── 07_youtube_relabel/                      rebuilt YouTube corpus
+│   ├── merge_youtube.py                    merge the three scrape files → data/youtube_merged.parquet
+│   ├── build_youtube_corpus.py             analytic corpus (in-period, high-confidence P/I/N)
+│   ├── score_new.py                        resumable sharded RoBERTa/Detoxify scoring (CPU + GPU workers)
+│   ├── merge_scores.py                     reuse earlier scores via comment id; write relabel/prewar score files
+│   ├── validate_new_labels.py              accuracy against the 3-annotator gold
+│   └── retest_consistency.py               test-retest agreement
+│
+├── css_yt_labels_dates/                     youtube_relabeled.jsonl, comment_dates.csv (local only, not released)
+│
 ├── data/                                    FINAL labeled datasets (gitignored)
 │   ├── reddit_labeled.csv                   1,110,153 rows
-│   └── youtube_labeled.csv                  378,267 rows
+│   ├── youtube_merged.parquet               797,927 merged raw YouTube comments
+│   └── youtube_labeled.csv                  first-run labels (superseded)
 │
 ├── references/                              citation audit (INDEX, PROVENANCE, scripts)
 ├── springer_submission/                     the manuscript as submitted
@@ -234,15 +249,16 @@ flowchart TD
     end
     subgraph YOUTUBE
       B1[YouTube Data API v3 search<br/>Oct 2023–May 2024] --> B2[HTML/AJAX comment scrape<br/>requests + regex]
-      B2 --> B3[fix dates + merge video metadata<br/>~789k comments]
-      B3 --> B4[NB04: rename cols → youtube.csv]
+      B2 --> B3[three scrape files<br/>+ video metadata]
+      B3 --> B4[merge_youtube.py: 797,927 comments, 2,050 videos<br/>+ API publishedAt dates]
     end
-    A5 --> L[prepare_*_batches.py → 50-row batches]
-    B4 --> L
-    L --> M[label_reddit.py / label_youtube.py<br/>Llama-3.3-70B-Instruct via dcompute<br/>Label + Confidence + Reasoning]
-    M --> F[NB05/06: drop Label=R<br/>keep High-confidence only]
+    A5 --> L[prepare_reddit_batches.py → 50-row batches]
+    L --> M[label_reddit.py<br/>Llama-3.3-70B-Instruct via dcompute<br/>Label + Confidence + Reasoning]
+    B4 --> M2[YouTube relabel: Llama-3.3-70B with video context<br/>youtube_relabeled.jsonl]
+    M --> F[NB05: drop Label=R<br/>keep High-confidence only]
+    M2 --> F2[build_youtube_corpus.py: in-period,<br/>high-confidence P/I/N]
     F --> D1[(data/reddit_labeled.csv<br/>1,110,153)]
-    F --> D2[(data/youtube_labeled.csv<br/>378,267)]
+    F2 --> D2[(YouTube analytic corpus<br/>251,502)]
     D1 --> AN[Analysis modules 01–05]
     D2 --> AN
 ```
@@ -291,17 +307,23 @@ YouTube data was collected with a custom toolkit in
   and newer `commentEntityPayload` structures). This avoids the API comment quota.
 - **Supporting scripts** - `resume_comments.py` (resume without re-querying),
   `backfill_aug_sep_2023.py` (extend the window earlier), `fetch_transcripts.py`
-  (captions via `youtube-transcript-api`), `fix_comments_date_csv.py` (convert relative
-  "x days ago" timestamps to ISO dates and attach `video_date`).
+  (captions via `youtube-transcript-api`), `fix_comments_date_csv.py` (the original
+  relative-date conversion, superseded by the API dates below).
+- **Merge and exact dates** - `07_youtube_relabel/merge_youtube.py` merges the three
+  scrape files into `data/youtube_merged.parquet`. Exact comment timestamps
+  (`publishedAt`) were then fetched from the YouTube Data API into
+  `css_yt_labels_dates/comment_dates.csv`.
 
-Raw volume: **789,328 comments**.
+Raw volume: **797,927 comments on 2,050 videos**. 18,317 comments deleted since the
+scrape are excluded. By posting date, 602,807 were posted in the study period
+(7 October 2023 to 7 May 2024), 175,188 after it and 1,615 before it.
 
 ### Stage 4 · YouTube preprocessing
 
 | Notebook                                | What it does                                                                                                                                                                                                                                           |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `04_youtube_data_preprocessing.ipynb` | Ingest the scraped/date-fixed comments; rename to analysis columns (`comment_text → text`, `votes → likeCount`, `comment_published_at_approx → created_time`, `comment_id → id`); export `youtube_cleaned.csv` (**789,328** rows). |
-| `06_youtube_json_preprocessing.ipynb` | Post-labeling: from `youtube_labeled_full.jsonl` (**741,078** labeled rows) drop `Label=="R"` and keep only **high-confidence** rows; drop helper columns → final YouTube dataset (**~378k**).                                  |
+| `04_youtube_data_preprocessing.ipynb` | Historical first run: ingest the scraped comments and rename to analysis columns (`comment_text → text`, `votes → likeCount`, `comment_id → id`). Superseded by `merge_youtube.py`.                                                                      |
+| `06_youtube_json_preprocessing.ipynb` | Historical first run: filter the first labelling pass (drop `Label=="R"`, keep high-confidence). Superseded by `07_youtube_relabel/build_youtube_corpus.py`.                                                                                              |
 
 ### Stage 5 · LLM stance labeling
 
@@ -313,7 +335,9 @@ is consistent across Reddit and YouTube.
 - **Prompt:** an expert-annotator system prompt embedding the full
   [annotation guidelines](#annotation-guidelines-stance-labels) (label definitions +
   examples). Each item is shown with its context (Reddit: subreddit, post title/body,
-  comment, score, controversiality; YouTube: comment, video id, author, likes).
+  comment, score, controversiality). The rebuilt YouTube labelling shows each comment
+  with its video's channel, title and description, and judges relevance from the
+  comment first.
 - **Output schema (per item):** JSON `{ "index", "Label" (P/I/N/R), "Confidence" (High/Medium/Low), "Reasoning" }`. Invalid labels are normalized to `N`.
 - **Throughput & robustness:** input CSVs are split into **50-row batches**
   (`prepare_*_batches.py` + a `manifest.json`); labeling runs **asynchronously**
@@ -321,26 +345,38 @@ is consistent across Reddit and YouTube.
   `*_progress_full.json` file, so runs **resume after interruption**. Defaults:
   `temperature=0.1`, `max_retries=10` (exponential backoff capped at 30s),
   `batch_size=50`, `max_output_tokens` up to 16000 (all overridable via `.env`).
-- **Output:** `reddit_labeled_full.jsonl` / `youtube_labeled_full.jsonl` = original
-  columns + `index`, `Label`, `Confidence`, `Reasoning`.
+- **Output:** `reddit_labeled_full.jsonl` = original columns + `index`, `Label`,
+  `Confidence`, `Reasoning`. YouTube labels are in
+  `css_yt_labels_dates/youtube_relabeled.jsonl` (same guidelines, temperature 0.1,
+  batches of 50). The first YouTube run (`youtube_labeled_full.jsonl`) is superseded.
 
 ### Stage 6 · Final datasets
 
-The labeled JSONLs are filtered (Stage 2/4 notebooks) by **(1) dropping `Label == "R"`
+The Reddit labels are filtered (Stage 2 notebook) by **(1) dropping `Label == "R"`
 (Irrelevant)** and **(2) keeping only high-confidence labels**, then dropping the
-`Confidence`/`__row_index` helper columns. The result is the canonical analysis data:
+`Confidence`/`__row_index` helper columns. The YouTube corpus is built by
+`07_youtube_relabel/build_youtube_corpus.py`, which keeps comments **posted in the
+study period** with a **high-confidence P/I/N** label. The result is the canonical
+analysis data:
 
 | Stage                                    | Reddit                | YouTube           |
 | ---------------------------------------- | --------------------- | ----------------- |
-| Raw comments collected                   | ~3,083,006            | 789,328           |
-| Labeled (full)                           | (all merged comments) | 741,078           |
-| **Final (non-R, high-confidence)** | **1,110,153**   | **378,267** |
-| - Pro-Palestine (P)                     | 494,608               | 212,217           |
-| - Pro-Israel (I)                        | 370,616               | 131,357           |
-| - Neutral (N)                           | 244,929               | 34,693            |
+| Raw comments collected                   | ~3,083,006            | 797,927 (2,050 videos) |
+| Posted in the study period               | (restricted in `06_revision/`) | 602,807 |
+| **Analytic corpus (in-period, high-confidence P/I/N)** | **1,004,629** (study period, bot-filtered) | **251,502** (1,815 videos) |
+| - Pro-Palestine (P)                     | see manuscript        | 115,608 (45.97%)  |
+| - Pro-Israel (I)                        | see manuscript        | 101,021 (40.17%)  |
+| - Neutral (N)                           | see manuscript        | 34,873 (13.87%)   |
 
-These two files (`data/reddit_labeled.csv`, `data/youtube_labeled.csv`) are the input
-to every analysis module. (`data/` is gitignored.)
+Total analysed: **1,256,131**. Among all in-period YouTube comments the label shares
+are R 42.56%, P 23.28%, I 21.84% and N 12.32%.
+
+**Pre-war baseline (7 August to 6 October 2023).** 41,730 Reddit comments, and 729
+YouTube comments on 17 videos (descriptive only). `06_revision/prewar.py` writes
+`outputs/prewar.json`.
+
+`data/reddit_labeled.csv` (1,110,153 non-R, high-confidence rows, before the study-period
+and bot filters) is the input to the `01_`-`05_` notebooks. (`data/` is gitignored.)
 
 ---
 
@@ -385,7 +421,12 @@ filtered first; the analysis datasets contain only `P`, `I`, `N`.
 | `post_created_time` | Parent post timestamp                          |
 | `num_comments`      | Comment count on the parent post               |
 
-### `data/youtube_labeled.csv` (378,267 rows × 10 cols)
+### `data/youtube_labeled.csv` (first run, superseded; 378,267 rows × 10 cols)
+
+The schema below is that of the first labelling run. The current analytic corpus
+(251,502 comments) is built by `07_youtube_relabel/build_youtube_corpus.py` from
+`data/youtube_merged.parquet`, the relabelled stances and the API comment dates, and
+its `created_time` is the exact posting time.
 
 | Column           | Description                       |
 | ---------------- | --------------------------------- |
@@ -397,19 +438,16 @@ filtered first; the analysis datasets contain only `P`, `I`, `N`.
 | `author`       | Comment author handle             |
 | `text`         | Comment body (primary text field) |
 | `likeCount`    | Like count                        |
-| `created_time` | **Scrape/fetch date** — a relative-date ("x months ago") artifact that runs into 2025-2026; **not** the true comment time and **not** used as a timeline |
-| `video_date`   | Video publish date (Oct 2023 - May 2024) — the **reliable temporal anchor** for YouTube |
+| `created_time` | In the first run, a scrape-date artifact. In the rebuilt corpus this is the exact posting time (`publishedAt`) |
+| `video_date`   | Video publish date (Oct 2023 - May 2024) |
 
-> **Temporal note.** The study window is **Oct 2023 – May 2024**. Reddit timelines
-> use the real comment timestamp (`created_time`, which also includes a small Aug–Sep
-> 2023 pre-war baseline). YouTube comment times were collected only as relative
-> strings ("2 years ago", "1 year ago", "5 months ago") and converted to approximate
-> dates on 24 February 2026, so YouTube `created_time` is a coarse bucket, not a
-> timestamp. Comments shown as "2 years ago" (53.9%) were posted inside the study
-> window, those shown in months, weeks or days (11.7%) after it, and those shown as
-> "1 year ago" (34.4%) partly inside it. All YouTube timelines therefore use
-> `video_date` (the video's publish date), and `robustness_subsets.py` checks the
-> results on the comments certainly posted inside the window.
+> **Temporal note.** The study window is **7 October 2023 to 7 May 2024**. Both
+> platforms use the real comment timestamp (`created_time`) for timelines. For
+> YouTube this is the exact `publishedAt` time fetched from the YouTube Data API
+> (`css_yt_labels_dates/comment_dates.csv`). Of the 797,927 scraped comments, 602,807
+> were posted in the study period, 175,188 after it and 1,615 before it; the
+> analytic corpus keeps only the in-period comments. The 7 August to 6 October 2023
+> pre-war baseline is built by `06_revision/prewar.py`.
 
 ---
 
@@ -420,17 +458,18 @@ questions.
 
 | Layer | Corpus | Purpose |
 |---|---|---|
-| `01_`-`05_` notebooks | full labelled corpus (1,110,153 Reddit + 378,267 YouTube) | exploratory analysis, visualisation, method development |
-| **`06_revision/`** | study period (7 Oct 2023 to 7 May 2024), automated accounts removed (1,004,629 Reddit + 378,267 YouTube) | **every figure and statistic reported in the paper** |
+| `01_`-`05_` notebooks | the earlier labelled corpus (1,110,153 Reddit + the first-run 378,267 YouTube, now superseded) | exploratory analysis, visualisation, method development |
+| **`06_revision/`** (with `07_youtube_relabel/`) | study period (7 Oct 2023 to 7 May 2024), automated accounts removed (1,004,629 Reddit + 251,502 YouTube = 1,256,131) | **every figure and statistic reported in the paper** |
 
 `06_revision/` applies two filters the notebooks do not: it restricts both
 platforms to the common 7 October 2023 to 7 May 2024 window, and it removes
-automated accounts corpus-wide. Counts therefore differ between the two layers by
+automated accounts corpus-wide. The YouTube side uses the relabelled corpus. Counts therefore differ between the two layers by
 design. **Where they differ, `06_revision/` is authoritative.**
 
 It also contains the validation and robustness work: the human annotation package
 and scoring, the annotation reliability measures, the relevance filter, the
-label-noise sensitivity simulation, and the controlled video-context experiment.
+label-noise sensitivity simulation, and the controlled video-context experiment
+(on the first-run YouTube labels).
 
 ### Reproducing the tone and toxicity results
 
@@ -444,18 +483,34 @@ python 06_revision/roberta_score_corpus.py --fp16    # tone: twitter-roberta sen
 
 Both also accept `--text` to score a text-only extract on a rented GPU. The
 per-comment scores are written to `06_revision/outputs/{detoxify,roberta}/` and are
-not released (they are keyed to comments that cannot be redistributed). Then:
+not released (they are keyed to comments that cannot be redistributed).
+
+For the rebuilt YouTube corpus, scores are reused rather than recomputed where
+possible:
+
+| Script (in `07_youtube_relabel/`) | Produces |
+|---|---|
+| `merge_youtube.py` | `data/youtube_merged.parquet` from the three scrape files |
+| `build_youtube_corpus.py` | the analytic YouTube corpus (251,502 comments on 1,815 videos) |
+| `score_new.py` | resumable sharded RoBERTa/Detoxify scoring of new comments; CPU and GPU workers can run in parallel |
+| `merge_scores.py` | reuses earlier scores via comment id; writes `roberta/youtube_relabel.parquet`, `detoxify/youtube_relabel.parquet` and `*/reddit_prewar.parquet` |
+| `validate_new_labels.py` | `outputs/youtube_label_validation.json` (accuracy 0.800, n = 55, against the 3-annotator gold) |
+| `retest_consistency.py` | `outputs/youtube_retest.json` (high-confidence test-retest 79.5%, kappa 0.707) |
+
+Then:
 
 | Script | Produces |
 |---|---|
 | `detoxify_vs_perspective.py` | agreement between Detoxify and Perspective on the 600 comments both scored |
 | `toxicity_full.py` | platform, stance and joint sentiment x toxicity results |
-| `rq1_tone.py --sent roberta` (and `vader`) | RQ1 tone results and the three robustness checks |
+| `rq1_tone.py --sent roberta` (and `vader`) | RQ1 tone results and the robustness checks (off-topic removal, error correction by disattenuation) |
+| `thread_homophily.py` | thread (post/video) homophily with a chance baseline on both platforms (`outputs/thread_homophily.json`) |
+| `prewar.py` | pre-war baseline, 7 Aug to 6 Oct 2023 (`outputs/prewar.json`) |
 | `sentiment_agreement_full.py` | agreement among the three sentiment instruments |
 | `sentiment_validation.py` | human sentiment validation (`--round1` re-scores the superseded first round) |
 | `reply_mixing_platforms.py` | comment-level reply mixing on Reddit and YouTube |
 | `monthly_stability.py` | month-by-month stability of the RQ1 contrasts |
-| `robustness_subsets.py` | RQ1 results on English-only comments, on comments with and without mentions of religious or ethnic groups, and on a strictly time-matched subset |
+| `robustness_subsets.py` | RQ1 results on English-only comments, on comments with and without mentions of religious or ethnic groups |
 | `video_term_concentration.py` | how concentrated the YouTube classifier's key terms are in a few videos |
 | `make_figs_revision.py` | the revised Figures 2, 3 and 6 |
 
@@ -502,7 +557,7 @@ pip install -r requirements.txt
 
 # 2. place the final labeled data (gitignored) in data/
 #    data/reddit_labeled.csv
-#    data/youtube_labeled.csv
+#    data/youtube_merged.parquet  (built by 07_youtube_relabel/merge_youtube.py)
 
 # 3. (only for module 05) add a Perspective API key - see Configuration below
 ```
@@ -541,7 +596,7 @@ equivalents kept for reference.
   notebooks; the paper additionally scores every comment with a **transformer**
   (`twitter-roberta-base-sentiment-latest`), which is its primary tone measure because
   it agrees best with the human sentiment labels. Standard VADER thresholds
-  (compound ≥ 0.05 positive, ≤ −0.05 negative). With ~1.5M observations,
+  (compound ≥ 0.05 positive, ≤ −0.05 negative). With ~1.3M observations,
   **effect sizes** (Cramér's V for chi-square, rank-biserial for Mann-Whitney, epsilon-squared
   for Kruskal-Wallis) accompany every p-value so significance isn't mistaken for importance.
   Inter-method **agreement is reported with Cohen's kappa**.
@@ -605,7 +660,9 @@ python 00_data_collection_and_labeling/scripts/prepare_reddit_batches.py  --inpu
 python 00_data_collection_and_labeling/scripts/label_reddit.py            # uses DCOMPUTE_* + REDDIT_BATCHES_DIR
 python 00_data_collection_and_labeling/scripts/prepare_youtube_batches.py --input data/youtube.csv --out-dir data/youtube_batches --batch-size 50
 python 00_data_collection_and_labeling/scripts/label_youtube.py
-# then run NB 05 / 06 to filter (drop R, keep high-confidence) into data/*_labeled.csv
+# then run NB 05 to filter Reddit (drop R, keep high-confidence) into data/reddit_labeled.csv.
+# The YouTube labels from this run are superseded: use 07_youtube_relabel/merge_youtube.py,
+# the relabelling in css_yt_labels_dates/, and build_youtube_corpus.py instead.
 ```
 
 ---
@@ -633,16 +690,18 @@ python 00_data_collection_and_labeling/scripts/label_youtube.py
 - **Automated labeling.** Stances were assigned by an LLM (Llama-3.3-70B). Only non-`R`,
   high-confidence labels are kept, and their accuracy is measured against human
   annotators rather than assumed (see [Label quality](#label-quality)); `Reasoning` is
-  retained for auditability.
+  retained for auditability. YouTube accuracy is 0.800 on kept high-confidence labels
+  (n = 55, a small sample), against 0.836 on Reddit.
 - **Sampling & coverage.** YouTube comments were scraped (not via the official comment
-  API) within a fixed window and query set; Reddit covers five subreddits. Neither is a
+  API) with a fixed query set, and 18,317 comments deleted since the scrape are
+  excluded; Reddit covers five subreddits. Neither is a
   complete census of the discourse.
 - **Platform asymmetry.** Reddit threads nest arbitrarily deep; YouTube threads are two
   levels deep, so YouTube replies to replies are recovered from `@`-mentions, and the
   user-level reply network is Reddit's alone. Cross-platform comparisons control for
   this where possible but are not perfectly matched.
-- **Identifiers & bots.** YouTube `created_time` is a scrape-date artifact, so YouTube
-  timelines use `video_date` (see the temporal note above). On Reddit, automated accounts
+- **Identifiers & bots.** YouTube `created_time` is the exact posting time from the
+  YouTube Data API (see the temporal note above). On Reddit, automated accounts
   (`AutoModerator`, `*-ModTeam`) and the `[deleted]` author (which collapses many distinct
   removed accounts into one) are **excluded from user-level analysis** (profiling, homophily,
   network) so they don't dominate the echo-chamber results. About 0.9% of Reddit comment

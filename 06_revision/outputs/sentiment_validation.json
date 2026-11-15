@@ -78,7 +78,7 @@
       "textblob_match_pct": 100.0
     },
     "youtube": {
-      "n_in_window": 90,
+      "n_in_window": 50,
       "vader_match_pct": 100.0,
       "textblob_match_pct": 100.0
     }
@@ -163,7 +163,7 @@
       }
     }
   },
-  "n_toxicity_rescored_locally": 100,
+  "n_toxicity_rescored_locally": 140,
   "joint_on_validation_sample": {
     "n": 270,
     "n_toxic": 19,
@@ -184,7 +184,7 @@
       "pct_negative_that_are_toxic": 12.2
     }
   },
-  "platform_comparison_high_tier": {
+  "platform_comparison_human": {
     "stance_mix": {
       "reddit": {
         "P": 0.4536092428150093,
@@ -192,103 +192,137 @@
         "N": 0.18572030072793042
       },
       "youtube": {
-        "P": 0.5610243558121645,
-        "I": 0.3472600041769438,
-        "N": 0.09171564001089177
+        "P": 0.45967030083259774,
+        "I": 0.4016707620615343,
+        "N": 0.13865893710586794
       }
     },
+    "n": {
+      "youtube": 112,
+      "reddit": 112
+    },
     "pct_negative_gold": {
-      "reddit": 56.2,
-      "youtube": 60.5,
-      "diff_pp": -4.4,
+      "reddit": 53.3,
+      "youtube": 64.1,
+      "diff_pp": -10.9,
       "diff_ci95_pp": [
-        -19.4,
-        11.3
+        -24.8,
+        3.1
       ]
     },
     "pct_negative_roberta": {
-      "reddit": 69.5,
-      "youtube": 54.9,
-      "diff_pp": 14.6,
+      "reddit": 67.0,
+      "youtube": 53.3,
+      "diff_pp": 13.7,
       "diff_ci95_pp": [
-        0.2,
-        29.5
+        -0.8,
+        26.8
       ]
     },
     "pct_negative_vader": {
-      "reddit": 56.5,
-      "youtube": 35.3,
-      "diff_pp": 21.2,
+      "reddit": 50.7,
+      "youtube": 37.1,
+      "diff_pp": 13.6,
       "diff_ci95_pp": [
-        6.1,
-        36.4
+        -1.1,
+        27.3
       ]
     },
     "pct_negative_textblob": {
-      "reddit": 20.0,
-      "youtube": 12.3,
-      "diff_pp": 7.6,
+      "reddit": 16.2,
+      "youtube": 11.0,
+      "diff_pp": 5.2,
       "diff_ci95_pp": [
-        -4.2,
-        20.1
+        -4.6,
+        15.1
       ]
     },
     "stance_tone_v_gold": {
       "reddit": {
-        "n": 73,
-        "v": 0.355,
+        "n": 112,
+        "v": 0.276,
         "ci95": [
-          0.238,
-          0.514
-        ]
+          0.182,
+          0.417
+        ],
+        "pct_negative_by_stance": {
+          "P": 51.4,
+          "I": 69.0,
+          "N": 27.3
+        }
       },
       "youtube": {
-        "n": 76,
-        "v": 0.175,
+        "n": 112,
+        "v": 0.101,
         "ci95": [
-          0.143,
-          0.329
-        ]
+          0.065,
+          0.261
+        ],
+        "pct_negative_by_stance": {
+          "P": 63.6,
+          "I": 65.4,
+          "N": 62.3
+        }
       },
-      "ratio": 2.03
+      "ratio": 2.73
     },
     "stance_tone_v_roberta": {
       "reddit": {
-        "n": 73,
-        "v": 0.33,
+        "n": 112,
+        "v": 0.297,
         "ci95": [
-          0.193,
-          0.51
-        ]
+          0.199,
+          0.434
+        ],
+        "pct_negative_by_stance": {
+          "P": 62.2,
+          "I": 85.7,
+          "N": 42.4
+        }
       },
       "youtube": {
-        "n": 76,
-        "v": 0.222,
+        "n": 112,
+        "v": 0.174,
         "ci95": [
-          0.134,
-          0.405
-        ]
+          0.098,
+          0.332
+        ],
+        "pct_negative_by_stance": {
+          "P": 63.6,
+          "I": 46.2,
+          "N": 39.6
+        }
       },
-      "ratio": 1.49
+      "ratio": 1.71
     },
     "stance_tone_v_vader": {
       "reddit": {
-        "n": 73,
-        "v": 0.173,
+        "n": 112,
+        "v": 0.151,
         "ci95": [
-          0.092,
-          0.375
-        ]
+          0.086,
+          0.309
+        ],
+        "pct_negative_by_stance": {
+          "P": 51.4,
+          "I": 57.1,
+          "N": 36.4
+        }
       },
       "youtube": {
-        "n": 76,
-        "v": 0.139,
+        "n": 112,
+        "v": 0.161,
         "ci95": [
-          0.079,
-          0.331
-        ]
+          0.087,
+          0.311
+        ],
+        "pct_negative_by_stance": {
+          "P": 42.4,
+          "I": 30.8,
+          "N": 37.7
+        }
       },
-      "ratio": 1.24
+      "ratio": 0.94
     }
   }
 }

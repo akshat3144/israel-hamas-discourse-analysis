@@ -281,16 +281,27 @@ plt.tight_layout()
 save(fig, "f10_wordclouds.png")
 
 # ---------------------------------------------------------------- 11. temporal (R20)
+# weekly volume by exact posting time, pre-war baseline included; weeks are counted
+# from 7 Oct 2023 so the war starts on a week boundary, and partial weeks at either
+# end are dropped
+import matplotlib.dates as mdates
+WAR = pd.Timestamp("2023-10-07")
 fig, ax = plt.subplots(figsize=(COL, 2.3))
-for plat, f, lbl in [("reddit", "reddit_window_clean.parquet", "Reddit (comment date)"),
-                     ("youtube", "youtube_window_clean.parquet", "YouTube (video date)")]:
-    df = pd.read_parquet(OUT / f, columns=["time_anchor"])
-    v = df.dropna(subset=["time_anchor"]).groupby(
-        pd.to_datetime(df["time_anchor"]).dt.to_period("M")).size()
-    ax.plot([str(i) for i in v.index], v.values, marker="o", ms=3.5,
-            color=PLAT[plat], label=lbl, lw=1.6)
-ax.set_ylabel("comments / month")
-ax.set_title("Comments per month, Oct 2023 to May 2024")
-ax.legend(frameon=False, fontsize=6.8)
+for plat, files, lbl in [("reddit", ["prewar_reddit", "reddit_window_clean"], "Reddit"),
+                         ("youtube", ["prewar_youtube", "youtube_window_clean"], "YouTube")]:
+    t = pd.concat([pd.to_datetime(pd.read_parquet(OUT / f"{f}.parquet", columns=["created_time"])["created_time"])
+                   for f in files])
+    week = np.floor((t - WAR).dt.total_seconds() / (7 * 86400)).astype(int)
+    v = week.value_counts().sort_index()
+    v = v[(v.index >= -8) & (v.index <= 29)]                 # whole weeks only
+    ax.plot(WAR + pd.to_timedelta(v.index * 7 + 3.5, unit="D"), v.values / 1000,
+            color=PLAT[plat], label=lbl, lw=1.4, marker="o", ms=2)
+ax.axvline(WAR, color="black", ls="--", lw=0.8)
+ax.text(WAR, ax.get_ylim()[1] * 0.97, " 7 Oct 2023", fontsize=6.5, va="top")
+ax.set_ylabel("comments per week (thousands)")
+ax.set_title("Weekly comments, Aug 2023 to May 2024")
+ax.xaxis.set_major_locator(mdates.MonthLocator())
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+ax.legend(frameon=False, fontsize=6.8, loc="upper right")
 plt.setp(ax.xaxis.get_majorticklabels(), rotation=45, ha="right")
 save(fig, "f11_temporal.png")

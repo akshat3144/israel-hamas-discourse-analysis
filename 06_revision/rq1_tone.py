@@ -1,22 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-RQ1 tone results for a chosen sentiment instrument, with all three adversarial
-checks on the headline stance-sentiment contrast.
-
-The paper's RQ1 tone numbers were VADER-based. Human validation
-(sentiment_validation.py) found twitter-roberta much closer to human judgement
-(kappa 0.58 vs VADER 0.33), so this script recomputes every RQ1 tone result for
-either instrument, so the two can be reported side by side:
+RQ1 tone results for a chosen sentiment instrument, with two checks on the
+stance-tone contrast between the platforms.
 
   * platform contrast in tone (mean score, % negative, rank-biserial r)
   * stance-conditional means and Cramer's V (stance x sentiment label)
-  * check 1: Reddit stance labels degraded to YouTube's measured accuracy
-  * check 2: off-topic comments removed by the validated relevance classifier
-  * check 3: both platforms disattenuated by inverting their measured stance
-             confusion matrices, with a bootstrap over the validation items.
-             (No script for this check existed in the repository; it is
-             reconstructed here from the paper's description and verified by
-             reproducing the reported VADER values.)
+  * check 1: off-topic comments removed by the validated relevance classifier
+  * check 2: both platforms corrected for their measured stance errors, by inverting
+             each platform's confusion matrix against the human gold standard, with a
+             bootstrap over the validation items
   * joint sentiment x toxicity with this instrument (Detoxify scores)
 
 Run:  python 06_revision/rq1_tone.py --sent vader|roberta
@@ -32,8 +24,18 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from label_noise_sensitivity import (N_SIMS, REDDIT_ACC, SEED, YOUTUBE_ACC, YT_CONF,
-                                     cramers_v, error_distribution)
+SEED = 20240507
+
+
+def cramers_v(a, b):
+    tab = pd.crosstab(a, b).to_numpy(dtype=float)
+    n = tab.sum()
+    if n == 0:
+        return np.nan
+    exp = np.outer(tab.sum(1), tab.sum(0)) / n
+    chi2 = float(((tab - exp) ** 2 / np.where(exp == 0, np.nan, exp)).sum())
+    r, k = tab.shape
+    return float(np.sqrt(chi2 / (n * (min(r, k) - 1))))
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
@@ -75,19 +77,27 @@ def majority(row):
     return c[0][0]
 
 
-def validation_items():
-    """High-tier items with P/I/N human gold: (platform, gold, model) - as in
-    validation_breakdown.py / label_noise_sensitivity.py."""
-    key = pd.read_csv(VAL / "validation_key.csv").set_index("item_id")
+def stance_gold():
+    """Majority stance label of the three annotators for all 270 validation items."""
     ann = {}
     for f in sorted(VAL.glob("annotator_*.xlsx")):
         d = pd.read_excel(f, sheet_name="Annotate", header=3)
         d["human_label"] = d["human_label"].astype(str).str.strip().str.upper()
         ann[f.stem.split("annotator_", 1)[-1]] = d.set_index("item_id")["human_label"]
-    gold = pd.DataFrame(ann).apply(majority, axis=1).rename("gold")
-    df = key.join(gold)
-    df = df[(df["confidence"] == "High") & df["gold"].isin(STANCES)]
-    return df[["platform", "gold", "model_label"]]
+    return pd.DataFrame(ann).apply(majority, axis=1).rename("gold")
+
+
+def validation_items():
+    """Validation items whose label enters the corpus (high-confidence P/I/N) and whose
+    human gold label is a stance: (platform, gold, model_label). Reddit uses the labels
+    the sample was drawn with; YouTube uses the new labels (validate_new_labels.py)."""
+    key = pd.read_csv(VAL / "validation_key.csv").set_index("item_id")
+    df = key.join(stance_gold())
+    red = df[(df["platform"] == "reddit") & (df["confidence"] == "High") & df["gold"].isin(STANCES)]
+    yt = pd.read_csv(OUT / "youtube_validation_items.csv").set_index("item_id")
+    yt = yt[(yt["new_confidence"] == "High") & yt["new_label"].isin(STANCES) & yt["gold"].isin(STANCES)]
+    yt = yt.assign(platform="youtube", model_label=yt["new_label"])
+    return pd.concat([red[["platform", "gold", "model_label"]], yt[["platform", "gold", "model_label"]]])
 
 
 def confusion(items):
@@ -147,28 +157,7 @@ def main():
         print(plat, res["stance"][plat])
     v_r, v_y = res["stance"]["reddit"]["cramers_v"], res["stance"]["youtube"]["cramers_v"]
 
-    # ---- check 1: degrade Reddit labels to YouTube accuracy
-    rng = np.random.default_rng(SEED)
-    err = error_distribution(YT_CONF)
-    q = 1.0 - YOUTUBE_ACC / REDDIT_ACC
-    labels, sent = r["Label"].to_numpy(), r["label"].to_numpy()
-    idx = {s: np.flatnonzero(labels == s) for s in STANCES}
-    sims = []
-    for _ in range(N_SIMS):
-        noisy = labels.copy()
-        hit = rng.random(len(labels)) < q
-        for s in STANCES:
-            rows = idx[s][hit[idx[s]]]
-            if rows.size:
-                noisy[rows] = rng.choice(STANCES, size=rows.size, p=err[s])
-        sims.append(cramers_v(pd.Series(noisy), pd.Series(sent)))
-    sims = np.array(sims)
-    res["check_degraded"] = {"reddit_v": round(float(sims.mean()), 4),
-                             "ci95": [round(float(x), 4) for x in np.percentile(sims, [2.5, 97.5])],
-                             "ratio_to_youtube": round(float(sims.mean() / v_y), 2)}
-    print("check 1 degraded:", res["check_degraded"])
-
-    # ---- check 2: off-topic removed
+    # ---- check 1: off-topic removed
     c2 = {}
     for plat, d in data.items():
         keep = pd.read_parquet(OUT / f"{plat}_window_relevant.parquet", columns=["index"])["index"]
@@ -178,9 +167,9 @@ def main():
                               for st in STANCES}}
     c2["ratio"] = round(c2["reddit"]["v"] / c2["youtube"]["v"], 2)
     res["check_offtopic"] = c2
-    print("check 2 off-topic:", c2)
+    print("check 1 off-topic:", c2)
 
-    # ---- check 3: disattenuation
+    # ---- check 2: correction for measured stance errors
     items = validation_items()
     c3 = {}
     for plat, d in data.items():
@@ -199,7 +188,7 @@ def main():
                     "n_boot_valid": int(len(boots))}
     c3["ratio"] = round(c3["reddit"]["v"] / c3["youtube"]["v"], 2)
     res["check_disattenuated"] = c3
-    print("check 3 corrected:", c3)
+    print("check 2 corrected:", c3)
 
     # ---- joint sentiment x toxicity (Detoxify)
     joint = {}

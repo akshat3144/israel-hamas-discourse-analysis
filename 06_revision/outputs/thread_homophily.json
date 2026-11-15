@@ -1,0 +1,58 @@
+{
+  "reddit": {
+    "n_active_users": 44593,
+    "n_threads": 46678,
+    "mean": 0.6433,
+    "pct_above_0.8": 43.41,
+    "by_stance": {
+      "P": {
+        "n_users": 23978,
+        "observed": 0.6698,
+        "expected": 0.4696
+      },
+      "I": {
+        "n_users": 15670,
+        "observed": 0.7019,
+        "expected": 0.4301
+      },
+      "N": {
+        "n_users": 4945,
+        "observed": 0.3293,
+        "expected": 0.1003
+      }
+    },
+    "thread_stance_share": {
+      "P": 0.4696,
+      "I": 0.4301,
+      "N": 0.1003
+    }
+  },
+  "youtube": {
+    "n_active_users": 13567,
+    "n_threads": 1491,
+    "mean": 0.6118,
+    "pct_above_0.8": 36.66,
+    "by_stance": {
+      "P": {
+        "n_users": 7517,
+        "observed": 0.6918,
+        "expected": 0.5864
+      },
+      "I": {
+        "n_users": 5268,
+        "observed": 0.5824,
+        "expected": 0.3979
+      },
+      "N": {
+        "n_users": 782,
+        "observed": 0.0404,
+        "expected": 0.0157
+      }
+    },
+    "thread_stance_share": {
+      "P": 0.5864,
+      "I": 0.3979,
+      "N": 0.0157
+    }
+  }
+}

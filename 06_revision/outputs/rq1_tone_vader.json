@@ -2,20 +2,20 @@
   "instrument": "vader",
   "platform": {
     "reddit_mean": -0.164,
-    "youtube_mean": 0.068,
+    "youtube_mean": -0.0016,
     "reddit_pct_negative": 51.7,
-    "youtube_pct_negative": 31.3,
+    "youtube_pct_negative": 37.4,
     "reddit_dist": {
       "negative": 0.5167,
       "positive": 0.3212,
       "neutral": 0.1622
     },
     "youtube_dist": {
-      "positive": 0.4113,
-      "negative": 0.3131,
-      "neutral": 0.2755
+      "negative": 0.3737,
+      "positive": 0.3727,
+      "neutral": 0.2537
     },
-    "rank_biserial_youtube_vs_reddit": -0.2338,
+    "rank_biserial_youtube_vs_reddit": -0.1678,
     "p": 0.0
   },
   "stance": {
@@ -34,25 +34,17 @@
     },
     "youtube": {
       "means": {
-        "P": 0.0382,
-        "I": 0.1066,
-        "N": 0.1046
+        "P": 0.0021,
+        "I": 0.0193,
+        "N": -0.0745
       },
       "pct_negative": {
-        "P": 32.9,
-        "I": 29.5,
-        "N": 28.1
+        "P": 36.1,
+        "I": 36.2,
+        "N": 44.8
       },
-      "cramers_v": 0.0394
+      "cramers_v": 0.0453
     }
-  },
-  "check_degraded": {
-    "reddit_v": 0.0819,
-    "ci95": [
-      0.0807,
-      0.0831
-    ],
-    "ratio_to_youtube": 2.08
   },
   "check_offtopic": {
     "reddit": {
@@ -65,15 +57,15 @@
       }
     },
     "youtube": {
-      "n": 302791,
-      "v": 0.0394,
+      "n": 244907,
+      "v": 0.0465,
       "means": {
-        "P": 0.0293,
-        "I": 0.0947,
-        "N": 0.0908
+        "P": -0.0017,
+        "I": 0.0124,
+        "N": -0.0827
       }
     },
-    "ratio": 2.98
+    "ratio": 2.53
   },
   "check_disattenuated": {
     "reddit": {
@@ -87,16 +79,16 @@
       "n_boot_valid": 2000
     },
     "youtube": {
-      "n_validation_items": 76,
-      "accuracy": 0.6184,
-      "v": 0.0544,
+      "n_validation_items": 55,
+      "accuracy": 0.8,
+      "v": 0.1253,
       "ci95": [
-        0.0242,
-        0.1439
+        0.0111,
+        0.2922
       ],
-      "n_boot_valid": 2000
+      "n_boot_valid": 1999
     },
-    "ratio": 3.81
+    "ratio": 1.65
   },
   "joint_toxicity": {
     "reddit": {
@@ -110,13 +102,13 @@
       }
     },
     "youtube": {
-      "pct_toxic_that_are_negative": 66.1,
-      "pct_negative_that_are_toxic": 13.1,
-      "spearman": -0.3018,
+      "pct_toxic_that_are_negative": 67.5,
+      "pct_negative_that_are_toxic": 12.5,
+      "spearman": -0.2996,
       "ols_b": {
-        "score": -0.0952,
-        "I_vs_P": -0.0025,
-        "N_vs_P": -0.0328
+        "score": -0.0946,
+        "I_vs_P": 0.0021,
+        "N_vs_P": -0.0559
       }
     }
   }

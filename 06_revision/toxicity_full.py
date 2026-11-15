@@ -31,7 +31,8 @@ SHARDS = OUT / "detoxify"
 STANCES = ["P", "I", "N"]
 ATTRS = ["toxicity", "severe_toxicity", "identity_attack", "insult", "threat", "obscene"]
 T = 0.5
-N_CORPUS = {"reddit": 1_004_629, "youtube": 378_267}
+N_CORPUS = {p: len(pd.read_parquet(OUT / f"{p}_window_clean.parquet", columns=["index"]))
+            for p in ("reddit", "youtube")}
 res = {"instrument": "detoxify-unbiased", "threshold": T}
 
 

@@ -10,64 +10,64 @@
     "Y->Y": {
       "tag": "YouTube -> YouTube",
       "n_train": 40000,
-      "n_test": 20000,
-      "accuracy": 0.6137,
-      "macro_f1": 0.4694
+      "n_test": 19999,
+      "accuracy": 0.6485,
+      "macro_f1": 0.6105
     },
     "R->Y": {
       "tag": "Reddit -> YouTube",
       "n_train": 40000,
       "n_test": 19999,
-      "accuracy": 0.4709,
-      "macro_f1": 0.4106
+      "accuracy": 0.5126,
+      "macro_f1": 0.4561
     },
     "Y->R": {
       "tag": "YouTube -> Reddit",
       "n_train": 40000,
       "n_test": 19999,
-      "accuracy": 0.5427,
-      "macro_f1": 0.4344
+      "accuracy": 0.5196,
+      "macro_f1": 0.4685
     }
   },
   "length_matched_sizes": {
-    "reddit": 368748,
-    "youtube": 368748,
-    "reddit_mean_words": 19.25,
-    "youtube_mean_words": 18.85
+    "reddit": 251502,
+    "youtube": 251502,
+    "reddit_mean_words": 22.05,
+    "youtube_mean_words": 21.48
   },
   "length_matched": {
     "R->R": {
       "tag": "matched Reddit -> Reddit",
       "n_train": 40000,
-      "n_test": 20001,
-      "accuracy": 0.6289,
-      "macro_f1": 0.6189
+      "n_test": 20000,
+      "accuracy": 0.6227,
+      "macro_f1": 0.6114
     },
     "Y->Y": {
       "tag": "matched YouTube -> YouTube",
       "n_train": 40000,
-      "n_test": 20000,
-      "accuracy": 0.6225,
-      "macro_f1": 0.4769
+      "n_test": 19999,
+      "accuracy": 0.6412,
+      "macro_f1": 0.6042
     },
     "R->Y": {
       "tag": "matched Reddit -> YouTube",
       "n_train": 40000,
-      "n_test": 20000,
-      "accuracy": 0.4817,
-      "macro_f1": 0.4194
+      "n_test": 19999,
+      "accuracy": 0.513,
+      "macro_f1": 0.4514
     },
     "Y->R": {
       "tag": "matched YouTube -> Reddit",
       "n_train": 40000,
-      "n_test": 20001,
-      "accuracy": 0.4976,
-      "macro_f1": 0.4253
+      "n_test": 20000,
+      "accuracy": 0.4813,
+      "macro_f1": 0.4398
     }
   },
   "transfer_gap": {
-    "raw": 0.1263,
-    "length_matched": 0.1255
+    "raw": 0.1571,
+    "length_matched": 0.1622
   },
   "cv_macro_f1": {
     "reddit": {
@@ -75,8 +75,8 @@
       "ci95": 0.0019
     },
     "youtube": {
-      "mean": 0.4614,
-      "ci95": 0.0026
+      "mean": 0.586,
+      "ci95": 0.0038
     }
   },
   "permutation_importance": {
@@ -167,88 +167,88 @@
       ]
     },
     "youtube": {
-      "baseline_macro_f1": 0.465,
+      "baseline_macro_f1": 0.5972,
       "n_candidates": 75,
       "top_features": [
         [
           "hamas",
-          0.01453
-        ],
-        [
-          "israel",
-          0.01295
+          0.01785
         ],
         [
           "palestine",
-          0.00373
+          0.01323
+        ],
+        [
+          "israel",
+          0.01174
+        ],
+        [
+          "war",
+          0.00914
         ],
         [
           "sides",
-          0.0035
+          0.00898
         ],
         [
-          "palestinians",
-          0.00188
+          "peace",
+          0.00807
         ],
         [
-          "explanation",
-          0.00137
+          "free",
+          0.00628
         ],
         [
-          "alex",
-          0.00114
+          "free palestine",
+          0.00404
         ],
         [
-          "issue",
-          0.00109
+          "netanyahu",
+          0.00275
         ],
         [
-          "terrorists",
-          0.00101
+          "occupation",
+          0.00238
+        ],
+        [
+          "wars",
+          0.00225
+        ],
+        [
+          "freepalestine",
+          0.00222
         ],
         [
           "genocide",
-          0.001
+          0.00176
         ],
         [
-          "podcast",
-          0.00081
+          "humanity",
+          0.00176
         ],
         [
-          "unrwa",
-          0.0008
+          "terrorist",
+          0.00172
         ],
         [
-          "palastine",
-          0.00076
+          "terrorists",
+          0.00144
         ],
         [
-          "conflict",
-          0.00075
+          "violence",
+          0.00134
         ],
         [
-          "palestine hamas",
-          0.00073
+          "hypocrisy",
+          0.00125
         ],
         [
-          "nazis",
-          0.0007
+          "apartheid",
+          0.0011
         ],
         [
-          "islamic",
-          0.00056
-        ],
-        [
-          "jerusalem",
-          0.00054
-        ],
-        [
-          "shalom",
-          0.00053
-        ],
-        [
-          "children",
-          0.00049
+          "stand israel",
+          0.00101
         ]
       ]
     }

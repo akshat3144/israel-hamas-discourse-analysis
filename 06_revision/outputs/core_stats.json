@@ -1,6 +1,6 @@
 {
   "n_reddit": 1004629,
-  "n_youtube": 378267,
+  "n_youtube": 251502,
   "stance_ci": {
     "reddit": {
       "P": {
@@ -24,31 +24,31 @@
     },
     "youtube": {
       "P": {
-        "n": 212217,
-        "pct": 56.1,
-        "lo": 55.94,
-        "hi": 56.26
+        "n": 115608,
+        "pct": 45.97,
+        "lo": 45.77,
+        "hi": 46.16
       },
       "I": {
-        "n": 131357,
-        "pct": 34.73,
-        "lo": 34.57,
-        "hi": 34.88
+        "n": 101021,
+        "pct": 40.17,
+        "lo": 39.97,
+        "hi": 40.36
       },
       "N": {
-        "n": 34693,
-        "pct": 9.17,
-        "lo": 9.08,
-        "hi": 9.27
+        "n": 34873,
+        "pct": 13.87,
+        "lo": 13.73,
+        "hi": 14.0
       }
     }
   },
   "sentiment": {
     "reddit_mean_compound": -0.164,
-    "youtube_mean_compound": 0.068,
-    "mwu_U": 145579603995.5,
+    "youtube_mean_compound": -0.0016,
+    "mwu_U": 105129504752.5,
     "mwu_p": 0.0,
-    "rank_biserial": 0.2338,
+    "rank_biserial": 0.1678,
     "by_stance": {
       "reddit": {
         "P": -0.198,
@@ -59,13 +59,13 @@
       "reddit_kruskal_H": 27805.02,
       "reddit_kruskal_eps2": 0.02768,
       "youtube": {
-        "P": 0.0382,
-        "I": 0.1066,
-        "N": 0.1046
+        "P": 0.0021,
+        "I": 0.0193,
+        "N": -0.0745
       },
-      "youtube_cramers_v": 0.0394,
-      "youtube_kruskal_H": 1442.34,
-      "youtube_kruskal_eps2": 0.00381
+      "youtube_cramers_v": 0.0453,
+      "youtube_kruskal_H": 773.62,
+      "youtube_kruskal_eps2": 0.00308
     }
   },
   "length": {
@@ -74,8 +74,8 @@
       "median": 27.0
     },
     "youtube": {
-      "mean": 18.45,
-      "median": 10.0
+      "mean": 21.48,
+      "median": 13.0
     }
   },
   "readability": {
@@ -86,10 +86,10 @@
       "eps2": 0.0202
     },
     "youtube": {
-      "mean": 67.11,
-      "n": 125305,
-      "kruskal_H": 1464.18,
-      "eps2": 0.01169
+      "mean": 65.37,
+      "n": 132327,
+      "kruskal_H": 3299.63,
+      "eps2": 0.02494
     }
   },
   "engagement": {

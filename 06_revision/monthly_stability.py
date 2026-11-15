@@ -2,12 +2,12 @@
 """
 Are the RQ1 results stable across the seven-month window, or driven by one month?
 
-Recomputes, for each calendar month of the matched window and each platform,
+Recomputes, for each calendar month of the study period and each platform,
 the quantities the paper's claims rest on: the stance-tone association
 (Cramer's V, RoBERTa and VADER), the share of negative comments, the toxicity
-rate, and the partisan-minus-neutral toxicity gap. Reddit is dated by comment
-time, YouTube by video publish date (the paper's time anchors). May 2024 holds
-only seven days and is flagged.
+rate, and the partisan-minus-neutral toxicity gap. Comments on both platforms
+are dated by their own posting time. October 2023 starts on the 7th and May
+2024 holds only seven days; May is flagged as a partial month.
 
 Run:  python 06_revision/monthly_stability.py
 Out:  06_revision/outputs/monthly_stability.json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from label_noise_sensitivity import cramers_v
+from rq1_tone import cramers_v
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
