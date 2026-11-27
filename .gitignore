@@ -120,3 +120,7 @@ css_yt_labels_dates/
 06_revision/outputs/detoxify_new/
 06_revision/outputs/roberta_youtube_v1/
 06_revision/outputs/detoxify_youtube_v1/
+
+# corpus counts reported in the paper (counts only, no comment data)
+!07_youtube_relabel/corpus_summary.json
+!07_youtube_relabel/merge_summary.json

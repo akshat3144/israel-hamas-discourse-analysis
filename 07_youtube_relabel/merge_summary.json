@@ -1,0 +1,64 @@
+{
+  "rows": 797927,
+  "videos": 2050,
+  "by_period": {
+    "war": 789309,
+    "pre_war": 8618
+  },
+  "videos_by_period": {
+    "pre_war": 24,
+    "war": 2026
+  },
+  "by_source_file": {
+    "main": 789309,
+    "aug_sep_2023": 8618
+  },
+  "video_date_range": [
+    "2023-08-04",
+    "2024-05-07"
+  ],
+  "pre_war_age_buckets": {
+    "2 year": 3463,
+    "9 month": 1335,
+    "1 year": 946,
+    "10 month": 748,
+    "8 month": 410,
+    "3 month": 253,
+    "6 month": 218,
+    "2 month": 203,
+    "5 month": 198,
+    "7 month": 152,
+    "4 month": 148,
+    "1 month": 132,
+    "11 month": 106,
+    "3 week": 59,
+    "2 week": 42,
+    "4 week": 31,
+    "2 day": 26,
+    "1 day": 20,
+    "10 day": 16,
+    "9 day": 16,
+    "5 day": 16,
+    "3 day": 15,
+    "8 day": 11,
+    "6 day": 9,
+    "4 day": 9,
+    "12 day": 8,
+    "7 day": 7,
+    "11 day": 5,
+    "13 day": 5,
+    "6 hour": 2,
+    "7 hour": 2,
+    "34 minute": 1,
+    "11 hour": 1,
+    "15 minute": 1,
+    "17 hour": 1,
+    "16 hour": 1,
+    "9 hour": 1,
+    "1 hour": 1
+  },
+  "unparsed_relative_dates": 0,
+  "empty_text": 0,
+  "empty_description_videos": 195,
+  "same_video_author_text_duplicates": 11210
+}

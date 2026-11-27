@@ -166,7 +166,7 @@ israel_hamas_discourse_analysis/
 │   │   ├── prepare_reddit_batches.py        split CSV → 50-row labeling batches
 │   │   ├── prepare_youtube_batches.py
 │   │   ├── label_reddit.py                  async LLM stance labeling (Llama 3.3 70B)
-│   │   ├── label_youtube.py
+│   │   ├── label_youtube.py                 first YouTube run (superseded by 07_youtube_relabel/label_youtube_final.py)
 │   │   └── youtube-comment-scraper/         YouTube collection toolkit (API + scrape)
 │   │       ├── yt_scrape_optimized.py       primary: API search + HTML/AJAX comment scrape
 │   │       ├── ytb_comment_scraper.py       earlier web-scraper variant
@@ -205,6 +205,9 @@ israel_hamas_discourse_analysis/
 │
 ├── 07_youtube_relabel/                      rebuilt YouTube corpus
 │   ├── merge_youtube.py                    merge the three scrape files → data/youtube_merged.parquet
+│   ├── fetch_comment_dates.py              exact comment timestamps from the YouTube Data API
+│   ├── label_youtube_final.py              final YouTube stance labelling (video context, relevance first)
+│   ├── corpus_summary.json, merge_summary.json   corpus counts reported in the paper
 │   ├── build_youtube_corpus.py             analytic corpus (in-period, high-confidence P/I/N)
 │   ├── score_new.py                        resumable sharded RoBERTa/Detoxify scoring (CPU + GPU workers)
 │   ├── merge_scores.py                     reuse earlier scores via comment id; write relabel/prewar score files
@@ -308,8 +311,8 @@ YouTube data was collected with a custom toolkit in
   relative-date conversion, superseded by the API dates below).
 - **Merge and exact dates** - `07_youtube_relabel/merge_youtube.py` merges the three
   scrape files into `data/youtube_merged.parquet`. Exact comment timestamps
-  (`publishedAt`) were then fetched from the YouTube Data API into
-  `css_yt_labels_dates/comment_dates.csv`.
+  (`publishedAt`) were then fetched from the YouTube Data API by
+  `07_youtube_relabel/fetch_comment_dates.py` into `css_yt_labels_dates/comment_dates.csv`.
 
 Raw volume: **797,927 comments on 2,050 videos**. 18,317 comments deleted since the
 scrape are excluded. By posting date, 602,807 were posted in the study period
@@ -343,9 +346,13 @@ is consistent across Reddit and YouTube.
   `temperature=0.1`, `max_retries=10` (exponential backoff capped at 30s),
   `batch_size=50`, `max_output_tokens` up to 16000 (all overridable via `.env`).
 - **Output:** `reddit_labeled_full.jsonl` = original columns + `index`, `Label`,
-  `Confidence`, `Reasoning`. YouTube labels are in
-  `css_yt_labels_dates/youtube_relabeled.jsonl` (same guidelines, temperature 0.1,
-  batches of 50). The first YouTube run (`youtube_labeled_full.jsonl`) is superseded.
+  `Confidence`, `Reasoning`. YouTube labels are produced by
+  `07_youtube_relabel/label_youtube_final.py` into
+  `css_yt_labels_dates/youtube_relabeled.jsonl` (same model, guidelines, temperature 0.1
+  and batches of 50; each comment is shown with its video's channel, title and
+  description, and relevance is judged from the comment first). The first YouTube run
+  (`00_data_collection_and_labeling/scripts/label_youtube.py`, video ID only,
+  `youtube_labeled_full.jsonl`) is superseded.
 
 ### Stage 6 · Final datasets
 
@@ -488,6 +495,8 @@ possible:
 | Script (in `07_youtube_relabel/`) | Produces |
 |---|---|
 | `merge_youtube.py` | `data/youtube_merged.parquet` from the three scrape files |
+| `fetch_comment_dates.py` | exact posting time of every comment from the YouTube Data API (`css_yt_labels_dates/comment_dates.csv`) |
+| `label_youtube_final.py` | the final YouTube stance labels (`css_yt_labels_dates/youtube_relabeled.jsonl`); keys and settings in `.env` (see `.env.example`) |
 | `build_youtube_corpus.py` | the analytic YouTube corpus (251,502 comments on 1,815 videos) |
 | `score_new.py` | resumable sharded RoBERTa/Detoxify scoring of new comments; CPU and GPU workers can run in parallel |
 | `merge_scores.py` | reuses earlier scores via comment id; writes `roberta/youtube_relabel.parquet`, `detoxify/youtube_relabel.parquet` and `*/reddit_prewar.parquet` |

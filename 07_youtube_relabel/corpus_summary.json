@@ -1,0 +1,42 @@
+{
+  "comments_collected": 797927,
+  "videos_collected": 2050,
+  "deleted_since_scrape": 18317,
+  "posted_before_7_oct_2023": 1615,
+  "posted_after_7_may_2024": 175188,
+  "posted_in_study_period": 602807,
+  "in_period_label_pct": {
+    "R": 42.56,
+    "P": 23.28,
+    "I": 21.84,
+    "N": 12.32
+  },
+  "in_period_irrelevant": 256583,
+  "in_period_stance_not_high_confidence": 94722,
+  "analytic_corpus": 251502,
+  "analytic_videos": 1815,
+  "analytic_by_stance": {
+    "P": 115608,
+    "I": 101021,
+    "N": 34873
+  },
+  "analytic_already_scored": 153741,
+  "analytic_new_to_score": 97761,
+  "label_models": {
+    "meta/llama-3.3-70b-instruct": 797300,
+    "rule": 627
+  },
+  "pre_war_youtube_posted": 1596,
+  "pre_war_youtube_high_confidence_stance": 729,
+  "pre_war_youtube_videos": 17,
+  "pre_war_reddit": 41730,
+  "pre_war_reddit_by_stance": {
+    "P": 7431,
+    "I": 7193,
+    "N": 27106
+  },
+  "to_score": {
+    "youtube": 98490,
+    "reddit": 41730
+  }
+}
