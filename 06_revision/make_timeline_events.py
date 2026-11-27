@@ -8,7 +8,7 @@ Event dates follow the CBS News timeline of the war (Ferris and Lyons, updated
 8 Oct 2024); only events that coincide with a peak in the data are marked.
 
 Run:  python 06_revision/make_timeline_events.py
-Out:  websci_submission/figs/f11_timeline_events.png
+Out:  06_revision/figs/f11_timeline_events.png
 """
 from pathlib import Path
 
@@ -20,7 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "06_revision" / "outputs"
-DEST = ROOT / "websci_submission" / "figs" / "f11_timeline_events.png"
+DEST = ROOT / "06_revision" / "figs" / "f11_timeline_events.png"
 
 START, END, WAR = pd.Timestamp("2023-08-07"), pd.Timestamp("2024-05-07"), pd.Timestamp("2023-10-07")
 PLAT = {"reddit": ("Reddit", "#3498db", ["prewar_reddit", "reddit_window_clean"]),

@@ -8,8 +8,7 @@ same style and at the same printed sizes as make_figs.py:
   f06  negativity x toxicity - Detoxify on the full corpus, RoBERTa and VADER
 
 Run:  python 06_revision/make_figs_revision.py
-Out:  06_revision/figs/f02_*.png, f03_*.png, f06_*.png  (then copied to
-      latex_script/paperfigs/)
+Out:  06_revision/figs/f02_*.png, f03_*.png, f06_*.png
 """
 import json
 import shutil
@@ -23,7 +22,6 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
 FIGS = HERE / "figs"
-PAPER = HERE.parent / "latex_script" / "paperfigs"
 
 COL, FULL = 3.4, 7.0
 DPI = 300
@@ -49,7 +47,6 @@ tox = json.load(open(OUT / "toxicity_full.json", encoding="utf-8"))
 def save(fig, name):
     fig.savefig(FIGS / name)
     plt.close(fig)
-    shutil.copy2(FIGS / name, PAPER / name)
     print("  wrote", name)
 
 

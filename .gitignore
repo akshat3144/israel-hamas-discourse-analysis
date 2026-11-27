@@ -59,24 +59,17 @@ docs/
 *.synctex.gz
 *.bak
 
-# === PACKAGED BUNDLE (regenerate with latex_script/make_overleaf_zip.py) ===
+# === RESEARCH PAPER ===
+# The manuscript sources are kept locally and are not part of this code
+# repository; they will be added once the paper is published.
+latex_script/
+springer_submission/
+Springer_Nature_LaTeX_Template/
+websci_submission/
+references/
 overleaf_paper.zip
 
-# === JCSS SUBMISSION BUNDLE (regenerate with springer_submission/make_submission_zip.py) ===
-springer_submission/jcss_submission.zip
-springer_submission/overleaf_project.zip
-
-# === REFERENCE AUDIT ===
-# Downloaded copies of third-party papers stay local; they are not ours to
-# redistribute. INDEX.txt and the audit scripts are tracked so the check can
-# be re-run (references/verify_refs.py then fetch_and_highlight.py).
-references/pdf/
-references/web/
-
-# extracted copy of overleaf_project.zip, for uploading; regenerate by extracting the zip
-springer_submission/overleaf_project/
-
-# === RELEASED ARTEFACTS (Data Availability statement in the manuscript) ===
+# === RELEASED ARTEFACTS ===
 # The rules above exclude */outputs/, *.csv and *.json wholesale. The paper
 # undertakes to release the computed results, the human validation set and the
 # video metadata, so those specific paths are re-included here. Raw corpora and
@@ -108,9 +101,6 @@ springer_submission/overleaf_project/
 # exception. The index carries the ids needed to re-fetch them.
 !00_data_collection_and_labeling/outputs/youtube_video_index.csv
 
-!references/
-!references/*.json
-
 # Raghav package: comment data and run outputs stay local
 Raghav/output/
 
@@ -130,14 +120,3 @@ css_yt_labels_dates/
 06_revision/outputs/detoxify_new/
 06_revision/outputs/roberta_youtube_v1/
 06_revision/outputs/detoxify_youtube_v1/
-
-# unzipped copy of overleaf_project.zip for manual upload
-springer_submission/overleaf_upload/
-
-# WebSci build products and the copyrighted style reference
-websci_submission/style_reference/
-websci_submission/*.aux
-websci_submission/*.log
-websci_submission/*.bbl
-websci_submission/*.blg
-websci_submission/*.out

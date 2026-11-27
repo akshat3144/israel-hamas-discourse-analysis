@@ -130,7 +130,6 @@ themselves**.
 | `00_data_collection_and_labeling/` | collection scripts, the LLM labelling pipeline, and the annotation guidelines |
 | `00_.../outputs/youtube_video_index.csv` | index of the YouTube videos |
 | `01_`–`07_` | all analysis code and notebooks |
-| `references/` | the citation audit: which passage in each cited paper supports which claim |
 
 **Not released: the Reddit and YouTube comment corpora, and video titles and
 descriptions.** Both platforms' terms of service restrict republishing user
@@ -219,8 +218,6 @@ israel_hamas_discourse_analysis/
 │   ├── youtube_merged.parquet               797,927 merged raw YouTube comments
 │   └── youtube_labeled.csv                  first-run labels (superseded)
 │
-├── references/                              citation audit (INDEX, PROVENANCE, scripts)
-├── springer_submission/                     the manuscript as submitted
 ├── docs/                                    earlier draft reports (gitignored)
 ├── requirements.txt
 ├── .env                                     secrets (gitignored)
@@ -364,9 +361,9 @@ analysis data:
 | Raw comments collected                   | ~3,083,006            | 797,927 (2,050 videos) |
 | Posted in the study period               | (restricted in `06_revision/`) | 602,807 |
 | **Analytic corpus (in-period, high-confidence P/I/N)** | **1,004,629** (study period, bot-filtered) | **251,502** (1,815 videos) |
-| - Pro-Palestine (P)                     | see manuscript        | 115,608 (45.97%)  |
-| - Pro-Israel (I)                        | see manuscript        | 101,021 (40.17%)  |
-| - Neutral (N)                           | see manuscript        | 34,873 (13.87%)   |
+| - Pro-Palestine (P)                     | 455,709 (45.36%)      | 115,608 (45.97%)  |
+| - Pro-Israel (I)                        | 362,340 (36.07%)      | 101,021 (40.17%)  |
+| - Neutral (N)                           | 186,580 (18.57%)      | 34,873 (13.87%)   |
 
 Total analysed: **1,256,131**. Among all in-period YouTube comments the label shares
 are R 42.56%, P 23.28%, I 21.84% and N 12.32%.
