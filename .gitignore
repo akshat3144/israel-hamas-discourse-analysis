@@ -133,3 +133,11 @@ css_yt_labels_dates/
 
 # unzipped copy of overleaf_project.zip for manual upload
 springer_submission/overleaf_upload/
+
+# WebSci build products and the copyrighted style reference
+websci_submission/style_reference/
+websci_submission/*.aux
+websci_submission/*.log
+websci_submission/*.bbl
+websci_submission/*.blg
+websci_submission/*.out
