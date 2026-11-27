@@ -1,0 +1,61 @@
+{
+  "AskMiddleEast": {
+    "replies": 42534,
+    "partisan_replies": 31316,
+    "cross_share_partisan": 50.0,
+    "cross_share_expected": 38.4,
+    "user_stance_pct": {
+      "P": 64.5,
+      "I": 20.2,
+      "N": 15.3
+    }
+  },
+  "Israel": {
+    "replies": 53692,
+    "partisan_replies": 46191,
+    "cross_share_partisan": 32.7,
+    "cross_share_expected": 27.9,
+    "user_stance_pct": {
+      "P": 15.3,
+      "I": 77.2,
+      "N": 7.5
+    }
+  },
+  "IsraelPalestine": {
+    "replies": 173351,
+    "partisan_replies": 157386,
+    "cross_share_partisan": 88.0,
+    "cross_share_expected": 50.2,
+    "user_stance_pct": {
+      "P": 45.2,
+      "I": 49.6,
+      "N": 5.2
+    }
+  },
+  "IsrealPalestineWar_23": {
+    "replies": 6139,
+    "partisan_replies": 5678,
+    "cross_share_partisan": 90.8,
+    "cross_share_expected": 50.1,
+    "user_stance_pct": {
+      "P": 47.1,
+      "I": 48.6,
+      "N": 4.3
+    }
+  },
+  "Palestine": {
+    "replies": 45396,
+    "partisan_replies": 44368,
+    "cross_share_partisan": 7.9,
+    "cross_share_expected": 7.6,
+    "user_stance_pct": {
+      "P": 94.7,
+      "I": 4.1,
+      "N": 1.2
+    }
+  },
+  "all": {
+    "partisan_replies": 284939,
+    "cross_share_partisan": 62.4
+  }
+}
