@@ -3,7 +3,7 @@
 Daily comment volume with major events of the war (WebSci version, Figure 1).
 
 Daily counts by exact posting time, smoothed as a centred 3-day rolling mean, from the
-start of the pre-war baseline (7 Aug 2023) to the end of the study period (7 May 2024).
+start of the pre-war period (7 Aug 2023) to the end of the study period (7 May 2024).
 Event dates follow the CBS News timeline of the war (Ferris and Lyons, updated
 8 Oct 2024); only events that coincide with a peak in the data are marked.
 
@@ -49,7 +49,7 @@ for key, (_, _, files) in PLAT.items():
 
 fig, ax = plt.subplots(figsize=(7.0, 2.5))
 ax.axvspan(START, WAR, color="#95a5a6", alpha=0.15, lw=0)
-ax.text(START + pd.Timedelta(days=3), 10.9, "Pre-war baseline", fontsize=7, va="top", color="#555555")
+ax.text(START + pd.Timedelta(days=3), 10.9, "Pre-war period", fontsize=7, va="top", color="#555555")
 for key, (label, color, _) in PLAT.items():
     ax.plot(series[key].index, series[key].values, color=color, lw=1.1, label=label)
 

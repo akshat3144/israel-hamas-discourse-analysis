@@ -38,7 +38,7 @@ plt.rcParams.update({
 
 bf = json.load(open(OUT / "botfree_stats.json", encoding="utf-8"))
 core = json.load(open(OUT / "core_stats.json", encoding="utf-8"))
-net = json.load(open(OUT / "network_homophily.json", encoding="utf-8"))
+umix = json.load(open(OUT / "user_reply_mixing.json", encoding="utf-8"))
 tox = json.load(open(OUT / "toxicity_joint.json", encoding="utf-8"))
 ml = json.load(open(OUT / "ml_stance.json", encoding="utf-8"))
 cons = json.load(open(OUT / "consensus_sentiment.json", encoding="utf-8"))
@@ -101,32 +101,40 @@ axes[1].set_title(f"Unanimous subset ({cons['consensus']['reddit']['coverage_pct
                   f"{cons['consensus']['youtube']['coverage_pct']:.0f}% of sample)")
 save(fig, "f03_consensus.png")
 
-# ---------------------------------------------------------------- 4. reply mixing (R18) KEY
-fig, axes = plt.subplots(1, 2, figsize=(FULL, 2.6))
-fig.subplots_adjust(wspace=0.55)
-mix = pd.DataFrame(net["mixing_row_pct"]).reindex(index=STANCES, columns=STANCES)
-im = axes[0].imshow(mix.to_numpy(dtype=float), cmap="RdYlBu_r", vmin=0, vmax=70)
-axes[0].set_xticks(range(3)); axes[0].set_xticklabels([SHORT[s] for s in STANCES])
-axes[0].set_yticks(range(3)); axes[0].set_yticklabels([SHORT[s] for s in STANCES])
-axes[0].set_xlabel("replied to"); axes[0].set_ylabel("replier")
-axes[0].set_title("Reply mixing matrix (row %)")
-axes[0].grid(False)
-for i in range(3):
-    for j in range(3):
-        axes[0].text(j, i, f"{mix.iloc[i, j]:.1f}", ha="center", va="center", fontsize=8,
-                     color="white" if mix.iloc[i, j] > 45 else "black")
-fig.colorbar(im, ax=axes[0], fraction=0.046, pad=0.04)
+# ---------------------------------------------------------------- 4. reply mixing on both platforms (R18) KEY
+# user-level mixing from user_reply_mixing.py; its Reddit side equals network_homophily.json
+OBS_C = {"reddit": "#2471a3", "youtube": "#c0392b"}
+EXP_C = {"reddit": "#aed6f1", "youtube": "#f5b7b1"}
+fig, axes = plt.subplots(1, 3, figsize=(FULL, 2.6), gridspec_kw={"width_ratios": [1, 1, 1.5]})
+fig.subplots_adjust(wspace=0.38)
+for ax, plat in zip(axes[:2], ["reddit", "youtube"]):
+    mix = pd.DataFrame(umix[plat]["mixing_row_pct"]).T.reindex(index=STANCES, columns=STANCES)
+    ax.imshow(mix.to_numpy(dtype=float), cmap="RdYlBu_r", vmin=0, vmax=75, aspect="auto")
+    ax.set_xticks(range(3)); ax.set_xticklabels([SHORT[s] for s in STANCES])
+    ax.set_yticks(range(3)); ax.set_yticklabels([SHORT[s] for s in STANCES])
+    ax.set_xlabel("replied to")
+    ax.set_title(f"{PNAME[plat]} (r = {umix[plat]['newman_r']:+.3f})")
+    ax.grid(False)
+    for i in range(3):
+        for j in range(3):
+            v = mix.iloc[i, j]
+            ax.text(j, i, f"{v:.1f}", ha="center", va="center", fontsize=8,
+                    color="white" if (v > 58 or v < 15) else "black")
+axes[0].set_ylabel("replier")
 
-ps = net["per_stance"]
+ax = axes[2]
 xx = np.arange(3)
-axes[1].bar(xx - 0.19, [ps[s]["observed"] for s in STANCES], 0.38, label="observed",
-            color="#34495e", edgecolor="black", linewidth=0.4)
-axes[1].bar(xx + 0.19, [ps[s]["expected"] for s in STANCES], 0.38, label="expected (random)",
-            color="#bdc3c7", edgecolor="black", linewidth=0.4)
-axes[1].set_xticks(xx); axes[1].set_xticklabels([SHORT[s] for s in STANCES])
-axes[1].set_ylabel("same-stance reply rate")
-axes[1].set_title(f"Below chance for partisans (Newman r = {net['newman_assortativity']:+.3f})")
-axes[1].legend(frameon=False)
+bw = 0.2
+for pos, (plat, kind) in enumerate([("reddit", "observed"), ("reddit", "expected"),
+                                    ("youtube", "observed"), ("youtube", "expected")]):
+    vals = [umix[plat]["per_stance"][s][kind] for s in STANCES]
+    ax.bar(xx + (pos - 1.5) * bw, vals, bw, color=(OBS_C if kind == "observed" else EXP_C)[plat],
+           edgecolor="black", linewidth=0.4, label=f"{PNAME[plat]} {kind}")
+ax.set_xticks(xx); ax.set_xticklabels([SHORT[s] for s in STANCES])
+ax.set_ylabel("same-stance reply rate")
+ax.set_ylim(0, 0.7)
+ax.legend(frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(0.5, 1.0),
+          columnspacing=0.8, handlelength=1.2, fontsize=6.5)
 save(fig, "f04_reply_mixing.png")
 
 # ---------------------------------------------------------------- 5. thread vs reply homophily

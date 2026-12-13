@@ -515,10 +515,14 @@ Then:
 | `sentiment_agreement_full.py` | agreement among the three sentiment instruments |
 | `sentiment_validation.py` | human sentiment validation (`--round1` re-scores the superseded first round) |
 | `reply_mixing_platforms.py` | comment-level reply mixing on Reddit and YouTube |
+| `user_reply_mixing.py` | user-level reply mixing on Reddit and YouTube (`outputs/user_reply_mixing.json`) |
 | `monthly_stability.py` | month-by-month stability of the RQ1 contrasts |
 | `robustness_subsets.py` | RQ1 results on English-only comments, on comments with and without mentions of religious or ethnic groups |
 | `video_term_concentration.py` | how concentrated the YouTube classifier's key terms are in a few videos |
+| `make_figs.py` | the figures drawn from the JSON results, including reply mixing on both platforms (`figs/f04_reply_mixing.png`); run it before `make_figs_revision.py` |
 | `make_figs_revision.py` | the revised Figures 2, 3 and 6 |
+| `make_timeline_events.py` | daily comment volume on both platforms with major events of the war (`figs/f11_timeline_events.png`) |
+| `make_reply_network_fig.py` | the Reddit reply network of the most active users, coloured by stance (`figs/f12_reply_network.png`) |
 
 ## Analysis Modules (01–05)
 

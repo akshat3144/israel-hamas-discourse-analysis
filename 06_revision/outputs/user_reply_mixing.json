@@ -1,0 +1,123 @@
+{
+  "reddit": {
+    "n_active_users": 44593,
+    "n_edges": 321112,
+    "newman_r": -0.1844,
+    "cross_share_partisan": 0.6243,
+    "mixing_counts": {
+      "P": {
+        "P": 61628,
+        "I": 82458,
+        "N": 7528
+      },
+      "I": {
+        "P": 95432,
+        "I": 45421,
+        "N": 7296
+      },
+      "N": {
+        "P": 9763,
+        "I": 8589,
+        "N": 2997
+      }
+    },
+    "mixing_row_pct": {
+      "P": {
+        "P": 40.65,
+        "I": 54.39,
+        "N": 4.97
+      },
+      "I": {
+        "P": 64.42,
+        "I": 30.66,
+        "N": 4.92
+      },
+      "N": {
+        "P": 45.73,
+        "I": 40.23,
+        "N": 14.04
+      }
+    },
+    "per_stance": {
+      "P": {
+        "n_replies": 151614,
+        "n_users": 23978,
+        "observed": 0.4065,
+        "expected": 0.5195
+      },
+      "I": {
+        "n_replies": 148149,
+        "n_users": 15670,
+        "observed": 0.3066,
+        "expected": 0.425
+      },
+      "N": {
+        "n_replies": 21349,
+        "n_users": 4945,
+        "observed": 0.1404,
+        "expected": 0.0555
+      }
+    }
+  },
+  "youtube": {
+    "n_active_users": 13567,
+    "n_edges": 6105,
+    "newman_r": -0.213,
+    "cross_share_partisan": 0.6234,
+    "mixing_counts": {
+      "P": {
+        "P": 1443,
+        "I": 1509,
+        "N": 149
+      },
+      "I": {
+        "P": 1928,
+        "I": 633,
+        "N": 176
+      },
+      "N": {
+        "P": 151,
+        "I": 90,
+        "N": 26
+      }
+    },
+    "mixing_row_pct": {
+      "P": {
+        "P": 46.53,
+        "I": 48.66,
+        "N": 4.8
+      },
+      "I": {
+        "P": 70.44,
+        "I": 23.13,
+        "N": 6.43
+      },
+      "N": {
+        "P": 56.55,
+        "I": 33.71,
+        "N": 9.74
+      }
+    },
+    "per_stance": {
+      "P": {
+        "n_replies": 3101,
+        "n_users": 7517,
+        "observed": 0.4653,
+        "expected": 0.5769
+      },
+      "I": {
+        "n_replies": 2737,
+        "n_users": 5268,
+        "observed": 0.2313,
+        "expected": 0.3656
+      },
+      "N": {
+        "n_replies": 267,
+        "n_users": 782,
+        "observed": 0.0974,
+        "expected": 0.0575
+      }
+    }
+  },
+  "reddit_matches_network_homophily": true
+}
